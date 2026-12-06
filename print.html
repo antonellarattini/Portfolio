@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Antonella Rattini · Portfolio (PDF)</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--ink:#141414;--mute:#8a8a8a;--line:#d9d9d9;--serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:9.5pt/1.45 var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.02em}
+.lbl{font-size:7.5pt;color:var(--mute);margin:0 0 2mm}
+.mute{color:var(--mute)}
+.top{position:absolute;top:9mm;left:12mm;right:12mm;display:flex;justify-content:space-between;font-size:8pt}
+.top b{font-weight:600}
+.full img{width:100%;height:100%;object-fit:cover;display:block}
+/* copertina */
+.cover h1{position:absolute;left:12mm;bottom:34mm;margin:0;font-size:64pt;line-height:.95}
+.cover .st{position:absolute;left:12mm;bottom:14mm;width:110mm;font-size:9.5pt}
+.cover .im{position:absolute;right:12mm;top:24mm;bottom:14mm;width:148mm}
+.cover .im img{width:100%;height:100%;object-fit:cover}
+.cover .yr{position:absolute;left:12mm;top:24mm;font-size:22pt;color:var(--mute)}
+/* chi sono */
+.me .pic{position:absolute;left:12mm;top:24mm;width:62mm;height:64mm}.me .pic img{width:100%;height:100%;object-fit:cover}
+.me h1{position:absolute;left:84mm;top:20mm;margin:0;font-size:46pt;line-height:.95}
+.me .lead{position:absolute;left:176mm;top:24mm;width:109mm;font-size:12pt;line-height:1.35;margin:0}
+.me .cols{position:absolute;left:84mm;right:12mm;top:96mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm}
+.me .lang{position:absolute;left:12mm;top:96mm;width:62mm}
+.me h2{font-size:15pt;margin:0 0 2mm;padding-bottom:2mm;border-bottom:.6pt solid var(--ink)}
+.icons{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm 2.5mm;padding:2mm 0 3mm;align-items:end}.icons img{height:9mm;width:auto;max-width:100%;margin:0 auto;display:block}
+.row{padding:1.3mm 0;border-bottom:.4pt solid var(--line);font-size:7pt;line-height:1.35}
+.row b{font-weight:500;display:block}.row span{color:var(--mute)}
+/* indice */
+.ix h1{position:absolute;left:12mm;top:20mm;margin:0;font-size:46pt;line-height:.95}
+.ix .list{position:absolute;left:12mm;right:12mm;top:52mm;display:grid;grid-template-columns:repeat(6,1fr);gap:5mm}
+.ix .it img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.ix .it .n{font-size:9pt;color:var(--mute);margin-top:2.5mm}
+.ix .it h3{margin:.5mm 0 0;font-size:15pt;line-height:1.02}
+.ix .it p{margin:1mm 0 0;font-size:7.5pt;color:var(--mute)}
+.ix .vals{position:absolute;left:12mm;right:12mm;bottom:12mm;display:grid;grid-template-columns:repeat(4,1fr);gap:6mm;border-top:.6pt solid var(--ink);padding-top:3mm}
+.ix .vals h4{margin:0 0 1mm;font-size:14pt}.ix .vals p{margin:0;font-size:7.5pt;color:var(--mute)}
+/* apertura progetto */
+.op .im{position:absolute;left:0;top:0;bottom:0;width:172mm}.op .im img{width:100%;height:100%;object-fit:cover}
+.op .tx{position:absolute;left:182mm;right:12mm;top:12mm;bottom:12mm;display:flex;flex-direction:column}
+.op .n{font-size:20pt;color:var(--mute)}
+.op h1{margin:1mm 0 6mm;font-size:38pt;line-height:.95}
+.op table{width:100%;border-collapse:collapse;font-size:7.5pt;margin-bottom:5mm}
+.op td{border-top:.4pt solid var(--line);padding:1.3mm 2mm 1.3mm 0;vertical-align:top}
+.op td:first-child{color:var(--mute);width:24mm}
+.op tr:last-child td{border-bottom:.4pt solid var(--line)}
+.op .lead{font-size:10.5pt;line-height:1.35;margin:0 0 3mm}
+.op p{margin:0 0 2.5mm;font-size:8pt}
+.op .ft{margin-top:auto;font-size:7.5pt;color:var(--mute);display:flex;justify-content:space-between}
+</style></head><body>
+<div id="out"></div>
+<script src="content.js"></script>
+<script>
+{
+const D=window.PORTFOLIO,P=D.projects;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n2=i=>'('+String(i+1).padStart(2,'0')+')';
+let h='';
+h+=`<section class="pg cover"><div class="top"><b>${esc(D.name)}</b><span class="mute">Portfolio ${esc(D.year)}</span></div>
+<div class="yr">Portfolio</div><h1 class="serif">${esc(D.name).replace(' ','<br>')}</h1><p class="st">${esc(D.statement)}</p>
+<div class="im"><img src="img/covers/hero.jpg"></div></section>`;
+const rows=a=>a.map(r=>`<div class="row"><b>${esc(r.what)}</b><span>${esc(r.where)} · ${esc(r.when)}</span></div>`).join('');
+const contacts=[D.email,D.phone,D.instagram,D.linkedin].filter(Boolean).map(esc).join('<br>');
+h+=`<section class="pg me"><div class="top"><b>${esc(D.name)}</b><span class="mute">About</span></div>
+<div class="pic"><img src="img/covers/portrait.jpg"></div><h1 class="serif">${esc(D.name).replace(' ','<br>')}</h1><p class="lead">${esc(D.statement)}</p>
+<div class="lang"><h2 class="serif">Software</h2><div class="icons">${(D.software||[]).map(n=>`<img src="img/software/${esc(n)}.png">`).join('')}</div><div class="row">${esc(D.languages)}</div>${contacts?`<div class="row">${contacts}</div>`:''}</div>
+<div class="cols"><div><h2 class="serif">Experience</h2>${rows(D.experience)}</div><div><h2 class="serif">Projects and awards</h2>${rows(D.awards)}</div><div><h2 class="serif">Education</h2>${rows(D.education)}</div></div></section>`;
+h+=`<section class="pg ix"><div class="top"><b>${esc(D.name)}</b><span class="mute">Index</span></div><h1 class="serif">Projects</h1>
+<div class="list">${P.map((p,i)=>`<div class="it"><img src="${esc(p.cover)}" style="object-position:${esc(p.focus||'50% 50%')}"><div class="n">${n2(i)}</div><h3 class="serif">${esc(p.title)}</h3><p>${esc(p.type)}</p></div>`).join('')}</div>
+<div class="vals">${D.values.map(v=>`<div><h4 class="serif">${esc(v.t)}</h4><p>${esc(v.d)}</p></div>`).join('')}</div></section>`;
+P.forEach((p,i)=>{
+  const f=[['Type',p.type],['Partner',p.partner],['Context',p.context],['Faculty',p.teachers],['Team',p.team],['Role',(p.roles||[]).join(', ')],['Year',p.year]].filter(x=>x[1]).map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('');
+  h+=`<section class="pg op"><div class="im"><img src="${esc(p.cover)}" style="object-position:${esc(p.focus||'50% 50%')}"></div>
+  <div class="tx"><span class="n">${n2(i)}</span><h1 class="serif">${esc(p.title)}</h1><table>${f}</table><p class="lead">${esc(p.intro)}</p>${(p.text||[]).map(t=>`<p>${esc(t)}</p>`).join('')}
+  <div class="ft"><span>${esc(D.name)}</span><span>${esc(p.partner)}</span></div></div></section>`;
+  (p.pages||[]).forEach(g=>{h+=`<section class="pg full"><img src="img/pages/${esc(g)}.jpg"></section>`});
+});
+document.getElementById('out').innerHTML=h;
+}
+</script></body></html>
