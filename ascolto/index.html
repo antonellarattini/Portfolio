@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ascolto · prototype</title>
+<meta name="claude:search" content="Interactive phone prototype of ascolto, a listening app for an urban storytelling installation. Visitors scan a code, join a circle, write one word of a shared story, then browse an archive, stats and community of city stories. Black and white mobile interface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* ascolto: prototipo navigabile (dal mockup di Antonella), schermo 390x844 scalato per stare nella finestra */
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:390px;height:844px;transform-origin:center center}
+
+
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+@keyframes ascSpin{to{transform:rotate(360deg)}}
+@keyframes ascPulse{0%,100%{opacity:.35}50%{opacity:.9}}
+@keyframes ascUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ascWho{0%{opacity:0;letter-spacing:.55em;filter:blur(14px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;letter-spacing:.08em;filter:blur(0)}}
+@keyframes ascGlow{0%,100%{text-shadow:0 0 0 rgba(255,255,255,0)}50%{text-shadow:0 0 30px rgba(255,255,255,.4)}}
+@keyframes ascLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ascDrift{0%{opacity:0;transform:translateY(18px)}25%,70%{opacity:.4}100%{opacity:0;transform:translateY(-26px)}}
+.asc input::placeholder{color:#8C8C8C}
+.asc button{font-family:inherit;cursor:pointer}
+.asc ::-webkit-scrollbar{width:0}
+
+</style>
+</head>
+<body>
+<div id="stage"><div class="asc" id="asc" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #000000; color: #FFFFFF; font-family: 'Outfit', system-ui, sans-serif"></div></div>
+<template id="tpl">
+
+<!-- 1 SCAN -->
+<sc-if value="{{isScan}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center">
+<img src="city.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; filter: blur(3px) grayscale(1)">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 45%, rgba(0,0,0,0.95) 100%)"></div>
+<div style="position: relative; margin-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="font-size: 24px; font-weight: 500; letter-spacing: -0.02em">ascolto</span></div>
+<div style="position: relative; margin-top: 70px; width: 236px; height: 236px; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-left: 3px solid #FFFFFF; border-top: 3px solid #FFFFFF; border-top-left-radius: 0"></div>
+<div style="position: absolute; right: 0; top: 0; width: 40px; height: 40px; border-right: 3px solid #FFFFFF; border-top: 3px solid #FFFFFF; border-top-right-radius: 0"></div>
+<div style="position: absolute; left: 0; bottom: 0; width: 40px; height: 40px; border-left: 3px solid #FFFFFF; border-bottom: 3px solid #FFFFFF; border-bottom-left-radius: 0"></div>
+<div style="position: absolute; right: 0; bottom: 0; width: 40px; height: 40px; border-right: 3px solid #FFFFFF; border-bottom: 3px solid #FFFFFF; border-bottom-right-radius: 0"></div>
+<div style="padding: 14px; background: #FFFFFF; border-radius: 0"><svg width="150" height="150" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#000000" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM12 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM11 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1z"/></svg></div>
+<div style="position: absolute; left: 18px; right: 18px; top: 50%; height: 2px; background: #FFFFFF; box-shadow: 0 0 16px #FFFFFF; animation: ascPulse 1.6s ease-in-out infinite"></div>
+</div>
+<p style="position: relative; margin: 36px 40px 0; text-align: center; letter-spacing: -0.02em; font-size: 26px; line-height: 1.15">Point your camera at the code on the screens</p>
+<p style="position: relative; margin: 12px 48px 0; text-align: center; font-size: 14px; line-height: 1.5; color: #A6A6A6">Everyone who scans now joins the same story.</p>
+<button onClick="{{goProfile}}" style="position: relative; margin-top: auto; margin-bottom: 56px; width: 310px; height: 64px; border-radius: 0; border: 1px solid #FFFFFF; background: rgba(255,255,255,0.3); color: #FFFFFF; font-size: 22px; font-weight: 400; letter-spacing: 1.5px">Start</button>
+</div>
+</sc-if>
+
+<!-- 2 PROFILE -->
+<sc-if value="{{isProfile}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: 56px 32px 48px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="font-size: 24px; font-weight: 500; letter-spacing: -0.02em">ascolto</span></div>
+<h2 style="margin: 56px 0 8px; letter-spacing: -0.02em; font-weight: 500; font-size: 34px; line-height: 1.05">Before we start</h2>
+<p style="margin: 0 0 32px; font-size: 14px; line-height: 1.5; color: #A6A6A6">Tell us how to call you. Your nickname will appear next to the story you create.</p>
+<label for="ascNick" style="font-size: 13px; font-weight: 600; color: #A6A6A6; margin-bottom: 8px">Nickname</label>
+<input id="ascNick" value="{{nick}}" onChange="{{onNick}}" placeholder="e.g. Paolo" style="height: 50px; border-radius: 0; border: 1.5px solid #666666; background: #111111; color: #FFFFFF; padding: 0 20px; font-family: inherit; font-size: 16px; margin-bottom: 18px; outline: none">
+<label for="ascMail" style="font-size: 13px; font-weight: 600; color: #A6A6A6; margin-bottom: 8px">E-mail</label>
+<input id="ascMail" type="email" value="{{email}}" onChange="{{onEmail}}" placeholder="you@email.com" style="height: 50px; border-radius: 0; border: 1.5px solid #666666; background: #111111; color: #FFFFFF; padding: 0 20px; font-family: inherit; font-size: 16px; margin-bottom: 22px; outline: none">
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #D4D4D4"><input type="checkbox" checked="{{terms}}" onChange="{{onTerms}}" style="width: 20px; height: 20px; margin: 1px 0 0; accent-color: #FFFFFF">I have read and understood the terms of use</label>
+<button onClick="{{goLobby}}" disabled="{{notReady}}" style="margin-top: auto; height: 54px; border-radius: 0; border: 1px solid #FFFFFF; background: rgba(255,255,255,0.3); color: #FFFFFF; font-size: 17px; font-weight: 400; letter-spacing: 1.5px; opacity: {{readyOpacity}}">Ready</button>
+<p style="margin: 12px 0 0; text-align: center; font-size: 12px; color: #8C8C8C">{{readyHint}}</p>
+</div>
+</sc-if>
+
+<!-- 3 LOBBY -->
+<sc-if value="{{isLobby}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 56px 28px 48px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="font-size: 24px; font-weight: 500; letter-spacing: -0.02em">ascolto</span></div>
+<h2 style="margin: 28px 0 0; letter-spacing: -0.02em; font-weight: 500; font-size: 26px">Waiting for others…</h2>
+<div style="position: relative; width: 140px; height: 140px; margin-top: 24px">
+<svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="54" fill="none" stroke="#262626" stroke-width="4"/><circle cx="70" cy="70" r="54" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="{{ringOffset}}" transform="rotate(-90 70 70)"/></svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="letter-spacing: -0.02em; font-size: 44px; font-weight: 600; line-height: 1">{{seconds}}</span><span style="font-size: 12px; color: #A6A6A6">seconds</span></div>
+</div>
+<p style="margin: 20px 0 22px; font-size: 14px; color: #A6A6A6">{{lobbyCount}}</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; width: 100%">
+<sc-for list="{{slots}}" as="sl" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<sc-if value="{{sl.filled}}" hint-placeholder-val="{{ true }}">
+<div style="width: 60px; height: 60px; border-radius: 30px; background: #262626; border: 1.5px solid #FFFFFF; display: flex; align-items: center; justify-content: center; letter-spacing: -0.02em; font-size: 22px; font-weight: 600">{{sl.initial}}</div>
+<span style="font-size: 13px; font-weight: 600">{{sl.name}}</span>
+</sc-if>
+<sc-if value="{{sl.empty}}" hint-placeholder-val="{{ false }}">
+<div style="width: 60px; height: 60px; border-radius: 30px; border: 1.5px dashed #666666; animation: ascPulse 2s ease-in-out infinite"></div>
+<span style="font-size: 13px; color: #8C8C8C">free</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<p style="margin: 20px 8px 0; text-align: center; font-size: 13px; line-height: 1.5; color: #A6A6A6">{{lobbyHint}}</p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px; width: 100%">
+<button onClick="{{goPrompt}}" style="height: 54px; border-radius: 0; border: 1px solid #FFFFFF; background: rgba(255,255,255,0.3); color: #FFFFFF; font-size: 17px; font-weight: 400; letter-spacing: 1.5px">Start the story</button>
+<button onClick="{{invite}}" style="height: 48px; border-radius: 0; border: 1.5px solid #666666; background: transparent; color: #FFFFFF; font-size: 15px; font-weight: 600">{{inviteLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- 4 PROMPT -->
+<sc-if value="{{isPrompt}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 52px 28px 40px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 42%, #1C1C1C 0%, #000000 62%)">
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; color: #8C8C8C; pointer-events: none; font-weight: 300">
+<span style="position: absolute; left: -14px; top: 168px; font-size: 22px; animation: ascDrift 11s ease-in-out 0.2s infinite both">Doing backflips…</span>
+<span style="position: absolute; right: -10px; top: 112px; font-size: 18px; animation: ascDrift 13s ease-in-out 2.4s infinite both">In a capsule…</span>
+<span style="position: absolute; right: -30px; top: 636px; font-size: 20px; animation: ascDrift 12s ease-in-out 4.1s infinite both">A pocket universe…</span>
+<span style="position: absolute; left: -18px; top: 600px; font-size: 17px; animation: ascDrift 14s ease-in-out 1.2s infinite both">A long time ago…</span>
+<span style="position: absolute; left: 24px; top: 676px; font-size: 16px; animation: ascDrift 10s ease-in-out 6s infinite both">At the edge of a pentagon…</span>
+</div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: ascUp 0.6s ease both"><span style="font-size: 24px; font-weight: 500; letter-spacing: -0.02em">ascolto</span></div>
+<div style="position: relative; margin-top: 26px; display: flex; gap: 14px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; color: #666666; animation: ascUp 0.6s ease 0.1s both"><span style="color: #FFFFFF; border-bottom: 1px solid #FFFFFF; padding-bottom: 3px">WHO</span><span>WHAT</span><span>WHEN</span><span>WHERE</span><span>WHY</span></div>
+<div style="position: relative; margin-top: 64px; font-size: 22px; font-weight: 300; letter-spacing: 0.02em; color: #D4D4D4; animation: ascUp 0.8s ease 0.25s both">In your story…</div>
+<div style="position: relative; margin-top: 2px; font-size: 92px; font-weight: 200; line-height: 1; letter-spacing: 0.08em; padding-left: 0.08em; color: #FFFFFF; animation: ascWho 1.5s cubic-bezier(.2,.7,.2,1) 0.45s both, ascGlow 3.4s ease-in-out 2s infinite">WHO</div>
+<div style="position: relative; margin-top: 6px; font-size: 24px; font-weight: 400; letter-spacing: 0.01em; animation: ascUp 0.8s ease 1.2s both">is it about?</div>
+<div style="position: relative; margin-top: 14px; width: 48px; height: 1px; background: #FFFFFF; transform-origin: center; animation: ascLine 0.9s ease 1.5s both"></div>
+<div style="position: relative; margin-top: 34px; width: 100%; animation: ascUp 0.8s ease 1.7s both">
+<input aria-label="Your answer" maxLength="80" value="{{answer}}" onChange="{{onAnswer}}" placeholder="Write anything" style="width: 100%; box-sizing: border-box; height: 52px; border: none; border-bottom: 1px solid #FFFFFF; border-radius: 0; background: transparent; color: #FFFFFF; padding: 0 2px; font-family: inherit; font-size: 20px; font-weight: 300; text-align: center; outline: none">
+<div style="margin-top: 6px; text-align: right; font-size: 11px; letter-spacing: 0.08em; color: #8C8C8C">{{answerLen}} / 80</div>
+</div>
+<div style="position: relative; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; animation: ascUp 0.8s ease 1.9s both">
+<sc-for list="{{suggestions}}" as="g" hint-placeholder-count="3">
+<button onClick="{{g.pick}}" style="height: 34px; padding: 0 12px; border-radius: 0; border: 1px solid #3A3A3A; background: rgba(255,255,255,0.05); color: #D4D4D4; font-size: 13px; font-weight: 400">{{g.label}}</button>
+</sc-for>
+</div>
+<div style="position: relative; margin-top: auto; width: 100%; display: flex; flex-direction: column; gap: 14px; animation: ascUp 0.8s ease 2.1s both">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center">
+<sc-for list="{{wTeam}}" as="w" hint-placeholder-count="2">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #A6A6A6"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{w.dot}}; animation: {{w.anim}}"></span>{{w.name}} · <b style="color: #FFFFFF; font-weight: 500; letter-spacing: 0.06em">{{w.word}}</b> · {{w.state}}</span>
+</sc-for>
+</div>
+<button onClick="{{goGen}}" disabled="{{noAnswer}}" style="height: 56px; width: 100%; border-radius: 0; border: 1px solid #FFFFFF; background: rgba(255,255,255,0.3); color: #FFFFFF; font-size: 18px; font-weight: 400; letter-spacing: 1.5px; opacity: {{sendOpacity}}">Send</button>
+</div>
+</div>
+</sc-if>
+
+<!-- 5 GENERATING -->
+<sc-if value="{{isGen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 56px 28px 44px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="font-size: 24px; font-weight: 500; letter-spacing: -0.02em">ascolto</span></div>
+<h2 style="margin: 24px 0 0; text-align: center; letter-spacing: -0.02em; font-weight: 500; font-size: 28px; line-height: 1.1">While your story<br>is being created…</h2>
+<div style="margin-top: 20px; width: 128px; height: 128px; border-radius: 64px; overflow: hidden; animation: ascSpin 9s linear infinite"><img src="vortex.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1)"></div>
+<div style="margin-top: 18px; width: 200px; height: 4px; border-radius: 2px; background: #262626"><div style="height: 4px; border-radius: 2px; background: #FFFFFF; width: {{progressPct}}"></div></div>
+<p style="margin: 8px 0 0; font-size: 13px; color: #A6A6A6">{{progressLabel}}</p>
+<div style="margin-top: 20px; width: 100%; box-sizing: border-box; padding: 18px; border-radius: 0; background: #121212; border: 1px solid #2A2A2A">
+<div style="letter-spacing: -0.02em; font-size: 24px; line-height: 1.1">Why are you here?</div>
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{whyChips}}" as="c" hint-placeholder-count="5">
+<button onClick="{{c.pick}}" style="height: 36px; padding: 0 14px; border-radius: 0; font-size: 14px; font-weight: 600; border: 1.5px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{hasWhy}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #D4D4D4"><b style="color: #FFFFFF; font-weight: 600">Talk to each other…</b> {{whyPrompt}}</p>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- 6 RESULT -->
+<sc-if value="{{isResult}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 56px 24px 40px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="font-size: 24px; font-weight: 500; letter-spacing: -0.02em">ascolto</span></div>
+<div style="margin-top: 36px; font-size: 34px; font-weight: 600; letter-spacing: -0.03em">{{nickDisplay}}</div>
+<div style="font-size: 14px; font-weight: 600">Look what you’ve created.</div>
+<img src="elephant.jpg" alt="AI-generated still: a girl walking through a field of lilies beside an elephant" style="margin-top: 22px; width: 100%; height: 210px; object-fit: cover; border-radius: 0">
+<div style="margin-top: 22px; font-size: 26px; font-weight: 500">with <span style="color: #D4D4D4">{{withNames}}</span></div>
+<p style="margin: 8px 6px 0; text-align: center; font-style: italic; font-size: 16px; line-height: 1.45; color: #D4D4D4">“A green-eyed girl was walking barefoot through a field of lilies, an elephant keeping pace beside her…”</p>
+<p style="margin: 10px 0 0; font-size: 13px; color: #A6A6A6">Your word · <b style="color: #FFFFFF; font-weight: 600">WHO</b> — {{answerDisplay}}</p>
+<button onClick="{{share}}" style="margin-top: auto; height: 50px; padding: 0 40px; border-radius: 0; border: 1.5px solid #FFFFFF; background: transparent; color: #FFFFFF; font-size: 22px; font-weight: 500">{{shareLabel}}</button>
+<a href="#" onClick="{{goArchive}}" style="margin-top: 6px; height: 44px; padding: 0 24px; border: none; background: transparent; color: #A6A6A6; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; text-decoration: none">No — open the ascolto app</a>
+</div>
+</sc-if>
+
+<!-- HUB -->
+<sc-if value="{{isHub}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column">
+<div style="height: 96px; flex-shrink: 0; box-sizing: border-box; padding: 40px 12px 6px 20px; display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid #222222">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 22px; font-weight: 500; letter-spacing: -0.02em">ascolto</span></div>
+<div style="display: flex; align-items: center; gap: 4px">
+<a href="#" onClick="{{goScan}}" aria-label="Scan a new code" style="width: 44px; height: 44px; border: none; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></a>
+</div>
+</div>
+<div style="flex: 1; overflow-y: auto; min-height: 0">
+
+<!-- 7 ARCHIVE -->
+<sc-if value="{{isArchive}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px"><span style="letter-spacing: -0.02em; font-size: 26px">Stories of the city</span><span style="font-size: 13px; color: #A6A6A6">Milano</span></div>
+<sc-for list="{{stories}}" as="s" hint-placeholder-count="3">
+<div style="border-radius: 0; border: 1px solid #333333; background: #111111; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 6px 0 14px; border-bottom: 1px solid #262626">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4D4D4" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>
+<span style="font-size: 14px; font-weight: 600">{{s.user}}</span><span style="margin-left: auto; font-size: 12px; color: #A6A6A6">{{s.place}}</span>
+<button onClick="{{s.like}}" aria-label="Like" style="width: 44px; height: 44px; border: none; background: transparent; color: {{s.heartColor}}; display: flex; align-items: center; justify-content: center; gap: 3px; font-size: 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{s.heartFill}}" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+</div>
+<button onClick="{{s.open}}" style="position: relative; display: block; width: 100%; padding: 0; border: none; background: transparent; color: #FFFFFF; text-align: left">
+<img src="{{s.img}}" alt="" style="display: block; width: 100%; height: 150px; object-fit: cover">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 10px; display: flex; align-items: flex-end; gap: 8px; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.92))"><span style="font-size: 14px; font-weight: 500">{{s.title}}</span><span style="margin-left: auto; font-size: 13px; white-space: nowrap">{{s.likeCount}} ♡ · {{s.extra}}</span></div>
+</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- 8 DETAIL -->
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column">
+<div style="position: relative"><img src="{{cur.img}}" alt="" style="display: block; width: 100%; height: 250px; object-fit: cover">
+<button onClick="{{goArchive}}" aria-label="Back to stories" style="position: absolute; left: 12px; top: 12px; width: 44px; height: 44px; border-radius: 0; border: none; background: rgba(0,0,0,0.7); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+</div>
+<div style="padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 12px; color: #A6A6A6; letter-spacing: 0.06em">{{cur.place}} · {{cur.time}}</div>
+<h2 style="margin: 0; letter-spacing: -0.02em; font-weight: 500; font-size: 28px; line-height: 1.1">{{cur.title}}</h2>
+<div style="font-size: 14px; color: #D4D4D4">by <b>{{cur.user}}</b> with {{cur.with}}</div>
+<p style="margin: 4px 0 0; font-size: 16px; line-height: 1.6; color: #E6E6E6">{{cur.text}}</p>
+<div style="display: flex; gap: 10px; margin-top: 6px">
+<button onClick="{{cur.like}}" style="height: 44px; padding: 0 18px; border-radius: 0; border: 1.5px solid #666666; background: transparent; color: {{cur.heartColor}}; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{cur.heartFill}}" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>{{cur.likeCount}}</button>
+<button onClick="{{goCommunity}}" style="height: 44px; padding: 0 18px; border-radius: 0; border: 1.5px solid #666666; background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 600">Comment · {{commentCount}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- 9 STATS -->
+<sc-if value="{{isStats}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 18px">
+<span style="letter-spacing: -0.02em; font-size: 26px; line-height: 1.1">What the city is saying</span>
+<div style="display: flex; gap: 6px; padding: 4px; border-radius: 0; background: #121212; border: 1px solid #262626">
+<sc-for list="{{periods}}" as="p" hint-placeholder-count="3">
+<button onClick="{{p.pick}}" style="flex: 1; height: 36px; border-radius: 0; border: none; font-size: 14px; font-weight: 600; background: {{p.bg}}; color: {{p.fg}}">{{p.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="padding: 14px; border-radius: 0; background: #121212; border: 1px solid #262626"><div style="letter-spacing: -0.02em; font-size: 30px; font-weight: 600; line-height: 1">{{statStories}}</div><div style="font-size: 12px; color: #A6A6A6; margin-top: 4px">stories created</div></div>
+<div style="padding: 14px; border-radius: 0; background: #121212; border: 1px solid #262626"><div style="letter-spacing: -0.02em; font-size: 30px; font-weight: 600; line-height: 1">{{statPeople}}</div><div style="font-size: 12px; color: #A6A6A6; margin-top: 4px">storytellers</div></div>
+</div>
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A6A6A6">MOST USED WORDS IN PROMPTS</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{words}}" as="w" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 70px; font-size: 14px; font-weight: 600">{{w.word}}</span><div style="flex: 1; height: 10px; border-radius: 5px; background: #1F1F1F"><div style="height: 10px; border-radius: 5px; background: #FFFFFF; width: {{w.pct}}"></div></div><span style="width: 36px; text-align: right; font-size: 13px; color: #A6A6A6">{{w.n}}</span></div>
+</sc-for>
+</div>
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A6A6A6">“WHAT BRINGS YOU HERE?”</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{reasons}}" as="r" hint-placeholder-count="4">
+<div style="padding: 10px 12px; border-radius: 0; border: 1px solid #262626; display: flex; justify-content: space-between; font-size: 13px"><span>{{r.label}}</span><b style="color: #FFFFFF; font-weight: 600">{{r.pct}}</b></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- 10 SHOWCASE -->
+<sc-if value="{{isShowcase}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column">
+<img src="ventana-panel.jpg" alt="Ventana display panel" style="display: block; width: 100%; height: 230px; object-fit: cover">
+<div style="padding: 18px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+
+<h2 style="margin: 0; letter-spacing: -0.02em; font-weight: 500; font-size: 28px; line-height: 1.1">From stone, to pixels, to living surfaces.</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #D4D4D4">The screens you told your story on. [Short product description — to be supplied by Ventana]</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="border-radius: 0; border: 1px solid #262626; background: #121212; padding: 12px"><div style="height: 70px; border-radius: 0; background: linear-gradient(135deg, #2B2B2B, #0D0D0D)"></div><div style="margin-top: 10px; font-size: 14px; font-weight: 600">[Product name]</div><div style="font-size: 12px; color: #A6A6A6">[Key spec]</div></div>
+<div style="border-radius: 0; border: 1px solid #262626; background: #121212; padding: 12px"><div style="height: 70px; border-radius: 0; background: linear-gradient(135deg, #333333, #000000)"></div><div style="margin-top: 10px; font-size: 14px; font-weight: 600">[Product name]</div><div style="font-size: 12px; color: #A6A6A6">[Key spec]</div></div>
+</div>
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A6A6A6; margin-top: 4px">FIND THE SCREENS IN MILANO</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; padding: 10px 0; border-bottom: 1px solid #262626"><span>Duomo</span><span style="color: #FFFFFF">ascolto · live</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; padding: 10px 0; border-bottom: 1px solid #262626"><span>Porta Venezia</span><span style="color: #FFFFFF">ascolto · live</span></div>
+</div>
+</div>
+</sc-if>
+
+<!-- 11 COMMUNITY -->
+<sc-if value="{{isCommunity}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="letter-spacing: -0.02em; font-size: 26px; padding: 0 4px">Community</span>
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A6A6A6; padding: 0 4px">VOTE THE STORY OF THE WEEK</div>
+<sc-for list="{{ranked}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 0; background: #121212; border: 1px solid #262626">
+<img src="{{r.img}}" alt="" style="width: 64px; height: 48px; object-fit: cover; border-radius: 0">
+<div style="flex: 1; min-width: 0"><div style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</div><div style="font-size: 12px; color: #A6A6A6">{{r.user}} · {{r.place}}</div></div>
+<button onClick="{{r.vote}}" aria-label="Vote" style="width: 52px; height: 44px; border-radius: 0; border: 1.5px solid {{r.border}}; background: transparent; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1"><span style="color: #FFFFFF">▲</span>{{r.votes}}</button>
+</div>
+</sc-for>
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A6A6A6; padding: 6px 4px 0">LATEST COMMENTS</div>
+<div style="display: flex; gap: 8px">
+<input aria-label="Write a comment" value="{{comment}}" onChange="{{onComment}}" placeholder="Write a comment" style="flex: 1; min-width: 0; height: 44px; border-radius: 0; border: 1.5px solid #666666; background: #111111; color: #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 15px; outline: none">
+<button onClick="{{postComment}}" aria-label="Post comment" style="width: 44px; height: 44px; border-radius: 0; border: 1px solid #FFFFFF; background: rgba(255,255,255,0.3); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+<sc-for list="{{comments}}" as="c" hint-placeholder-count="3">
+<div style="padding: 12px 14px; border-radius: 0; border: 1px solid #262626"><div style="font-size: 13px"><b>{{c.who}}</b> <span style="color: #A6A6A6">on “{{c.story}}”</span></div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #E6E6E6">{{c.text}}</div></div>
+</sc-for>
+</div>
+</sc-if>
+
+</div>
+<nav style="height: 82px; flex-shrink: 0; box-sizing: border-box; padding: 6px 18px 22px; display: flex; justify-content: space-around; border-top: 1px solid #222222; background: #000000">
+<button onClick="{{goArchive}}" style="width: 72px; border: none; background: transparent; color: {{navArchive}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Archive</button>
+<button onClick="{{goStats}}" style="width: 72px; border: none; background: transparent; color: {{navStats}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Stats</button>
+<button onClick="{{goShowcase}}" style="width: 72px; border: none; background: transparent; color: {{navShowcase}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12"/><path d="M9 20h6M12 17v3"/></svg>Ventana</button>
+<button onClick="{{goCommunity}}" style="width: 72px; border: none; background: transparent; color: {{navCommunity}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-4 3v-3H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 10h8M8 13h5"/></svg>Community</button>
+</nav>
+</div>
+</sc-if>
+
+</template>
+<script>
+{
+/* mini motore per i componenti del mockup: {{espressioni}}, sc-if, sc-for, onClick/onChange; il DOM viene aggiornato senza ricrearlo (le animazioni restano) */
+const fns = new Map();
+const E = x => { let f = fns.get(x); if (!f) { f = new Function('$', 'with($){return (' + x + ')}'); fns.set(x, f); } return f; };
+const ONE = /^\s*\{\{([\s\S]+?)\}\}\s*$/;
+const val = (s, sc) => { const m = s.match(ONE); if (m && !m[1].includes('}}')) return E(m[1])(sc); return s.replace(/\{\{([\s\S]+?)\}\}/g, (_, e) => { const v = E(e)(sc); return v == null ? '' : v; }); };
+let kid = 0;
+const tplRoot = document.getElementById('tpl').content;
+tplRoot.querySelectorAll('sc-if').forEach(n => n._id = ++kid);
+function build(node, sc, out, key) {
+  for (const n of node.childNodes) {
+    if (n.nodeType === 3) { const t = document.createTextNode(n.data.includes('{{') ? val(n.data, sc) : n.data); t._k = key; out.push(t); continue; }
+    if (n.nodeType !== 1) continue;
+    const t = n.localName;
+    if (t === 'sc-if') { if (val(n.getAttribute('value'), sc)) build(n, sc, out, 'if' + n._id); continue; }
+    if (t === 'sc-for') { const as = n.getAttribute('as'); (val(n.getAttribute('list'), sc) || []).forEach((it, i) => build(n, Object.assign(Object.create(sc), { [as]: it }), out, key)); continue; }
+    const el = document.createElementNS(n.namespaceURI, t); el._k = key; el._h = {}; el._p = {};
+    for (const a of n.attributes) {
+      const nm = a.name;
+      if (nm.startsWith('hint-')) continue;
+      const v = a.value.includes('{{') ? val(a.value, sc) : a.value;
+      if (nm.startsWith('on')) { el._h[nm.slice(2)] = v; continue; }
+      if (nm === 'disabled' || nm === 'checked') { el._p[nm] = !!v; if (v) el.setAttribute(nm, ''); continue; }
+      if (nm === 'value' && t === 'input') { el._p.value = v == null ? '' : String(v); continue; }
+      el.setAttribute(nm, v);
+    }
+    const kids = []; build(n, sc, kids, undefined); kids.forEach(k => el.appendChild(k));
+    out.push(el);
+  }
+}
+function patch(par, nodes) {
+  const old = [...par.childNodes];
+  nodes.forEach((n, i) => {
+    const o = old[i];
+    if (!o) { par.appendChild(n); apply(n); return; }
+    if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName || o._k !== n._k) { par.replaceChild(n, o); apply(n); return; }
+    if (n.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    for (const a of [...o.attributes]) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name);
+    for (const a of n.attributes) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
+    o._h = n._h;
+    for (const k in n._p) if (o[k] !== n._p[k]) o[k] = n._p[k];
+    patch(o, [...n.childNodes]);
+  });
+  for (let i = nodes.length; i < old.length; i++) old[i].remove();
+}
+function apply(n) { if (n.nodeType !== 1) return; for (const k in n._p) n[k] = n._p[k]; [...n.children].forEach(apply); }
+const root = document.getElementById('asc');
+let comp, queued = false;
+let lastScr = '';
+const render = () => { queued = false; const out = []; build(tplRoot, comp.renderVals(), out, undefined); patch(root, out);
+  const sc = comp.state.screen; if (sc !== lastScr) { lastScr = sc; try { parent.postMessage({ ascScreen: sc }, '*'); } catch (e) {} } };   // il portfolio evidenzia la miniatura della schermata attuale
+class DCLogic { constructor(props) { this.props = props || {}; this.state = {}; } setState(p) { Object.assign(this.state, typeof p === 'function' ? p(this.state) : p); if (!queued) { queued = true; queueMicrotask(render); } } }
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      screen: 'scan', nick: '', email: '', terms: false, seconds: 5, joined: 1, invited: false,
+      answer: '', progress: 0, why: '', shared: false, liked: {}, storyId: 'mine', period: 'week',
+      voted: {}, comment: '',
+      comments: [
+        { who: 'Giulia', story: 'The last witness', text: 'We wrote this one while our flight was delayed. Best delay ever.' },
+        { who: 'Marco Adezio', story: 'Strangers at sunset', text: 'I recognised the street from the screen at Porta Venezia!' }
+      ]
+    };
+    const st = props.start;
+    const presets = {
+      profile: { nick: 'Paolo', email: 'paolo@email.com', terms: true },
+      lobby: { nick: 'Paolo', seconds: 3, joined: 3 },
+      prompt: { nick: 'Paolo', joined: 3, answer: 'a girl with green eyes' },
+      gen: { nick: 'Paolo', joined: 3, answer: 'a girl with green eyes', progress: 60, why: 'Train' },
+      result: { nick: 'Paolo', joined: 3, answer: 'a girl with green eyes' },
+      detail: { storyId: 'tom' }
+    };
+    if (st) Object.assign(this.state, { screen: st }, presets[st] || {});
+  }
+  componentDidMount() { this.timer = setInterval(() => this.tick(), 1000); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  tick() {
+    if (this.props.frozen) return;
+    const s = this.state;
+    if (s.screen === 'lobby') {
+      const sec = s.seconds - 1;
+      if (sec <= 0) { this.setState({ screen: 'prompt', seconds: 5 }); return; }
+      let j = s.joined;
+      if (sec === 4) j = Math.max(j, 2);
+      if (sec === 3) j = Math.max(j, 3);
+      if (sec === 2) j = Math.max(j, 4);
+      this.setState({ seconds: sec, joined: j });
+    } else if (s.screen === 'gen') {
+      if (s.progress >= 100) { this.go('result'); return; }
+      this.setState({ progress: Math.min(100, s.progress + 10) });
+    }
+  }
+  go(screen) {
+    const p = { screen };
+    if (screen === 'lobby') { p.seconds = 5; p.joined = 1; p.invited = false; }
+    if (screen === 'gen') { p.progress = 0; p.why = ''; }
+    if (screen === 'result') { p.shared = false; }
+    this.setState(p);
+  }
+  renderVals() {
+    const s = this.state;
+    const nick = (s.nick || '').trim() || 'Paolo';
+    const pool = ['Pietro', 'Giulia', 'Marco', 'Sara'];
+    const others = pool.slice(0, Math.max(1, s.joined - 1));
+    const IMG = {
+      el: 'elephant.jpg', fi: 'fighter.jpg',
+      go: 'gorilla.jpg', ci: 'city.jpg',
+      vo: 'vortex.jpg'
+    };
+    const base = [
+      { id: 'mine', user: nick, place: 'Duomo', time: 'just now', img: IMG.el, title: 'The girl in the field of lilies', with: others.join(', '), extra: '+' + others.length, likes: 12, votes: 9,
+        text: 'A green-eyed girl was walking barefoot through a field of lilies, an elephant keeping pace beside her. Nobody at the gate knew her name, but everyone watching the screens wanted to know where she was going.' },
+      { id: 'tom', user: 'Tommaso Di Pietro', place: 'Duomo', time: '2 h ago', img: IMG.fi, title: 'The last witness', with: 'Anna, Luca, Ivo', extra: '+3', likes: 48, votes: 31,
+        text: 'A fighter witnessing the fall of the last tower decided, for once, not to run. The crowd under the Duomo screens went quiet, then started to argue about what she would do next.' },
+      { id: 'pie', user: 'Pietro Pasquali', place: 'Porta Venezia', time: 'yesterday', img: IMG.go, title: 'A heroic gorilla in a city of glass', with: 'Sara, Bea, Teo, Gio', extra: '+4', likes: 31, votes: 24,
+        text: 'A heroic gorilla in a city of glass carried a lost commuter home through the rain, stopping only to read the departure boards.' },
+      { id: 'mar', user: 'Marco Adezio', place: 'Duomo', time: '2 days ago', img: IMG.ci, title: 'Strangers at sunset', with: 'Elia, Nora', extra: '+2', likes: 27, votes: 18,
+        text: 'Five strangers walked into the sunset on a street that never ended, each one sure they were the only one going home.' },
+      { id: 'giu', user: 'Giulia', place: 'Porta Venezia', time: '3 days ago', img: IMG.vo, title: 'A pocket universe in the waiting room', with: 'Dario, Lea, Max', extra: '+3', likes: 19, votes: 12,
+        text: 'At the edge of a pentagon, a pocket universe opened in the waiting room. It was warm inside, and it smelled like coffee.' }
+    ];
+    const stories = base.map((st) => {
+      const liked = !!s.liked[st.id];
+      const voted = !!s.voted[st.id];
+      return Object.assign({}, st, {
+        likeCount: st.likes + (liked ? 1 : 0),
+        heartFill: liked ? 'currentColor' : 'none',
+        heartColor: liked ? '#FFFFFF' : '#FFFFFF',
+        votes: st.votes + (voted ? 1 : 0),
+        border: voted ? '#FFFFFF' : '#666666',
+        like: () => this.setState({ liked: Object.assign({}, s.liked, { [st.id]: !liked }) }),
+        vote: () => this.setState({ voted: Object.assign({}, s.voted, { [st.id]: !voted }) }),
+        open: () => this.setState({ screen: 'detail', storyId: st.id })
+      });
+    });
+    const cur = stories.find((x) => x.id === s.storyId) || stories[0];
+    const ranked = stories.slice().sort((a, b) => b.votes - a.votes);
+
+    const slots = [];
+    for (let i = 0; i < 5; i++) {
+      const filled = i < s.joined;
+      const nm = i === 0 ? nick + ' (you)' : pool[i - 1];
+      slots.push({ filled, empty: !filled, name: filled ? nm : '', initial: filled ? nm.charAt(0).toUpperCase() : '' });
+    }
+    const words = ['WHERE', 'WHAT', 'WHEN', 'WHY'];
+    const wTeam = others.map((o, i) => ({ name: o, word: words[i], state: i === 0 ? 'sent' : 'writing…', dot: i === 0 ? '#FFFFFF' : '#8C8C8C', anim: i === 0 ? 'none' : 'ascPulse 1.2s ease-in-out infinite' }));
+    const suggestions = ['a lost astronaut', 'my grandmother', 'a girl with green eyes'].map((t) => ({ label: t, pick: () => this.setState({ answer: t }) }));
+
+    const whyOpts = [['Train', 'Ask who is taking the next train — where to, and why today?'], ['Destination', 'Tell the group the place you are heading to, in three words.'], ['Work', 'What would you be doing right now if you weren’t here?'], ['Family', 'Who is waiting for you on the other side?'], ['Just passing', 'What made you stop? Ask the person next to you.']];
+    const whyChips = whyOpts.map((o) => ({
+      label: o[0], bg: s.why === o[0] ? '#FFFFFF' : 'transparent', fg: s.why === o[0] ? '#000000' : '#FFFFFF',
+      border: s.why === o[0] ? '#FFFFFF' : '#666666', pick: () => this.setState({ why: o[0] })
+    }));
+    const whyFound = whyOpts.find((o) => o[0] === s.why);
+
+    const statData = {
+      week: { st: '128', pp: '412', w: [['journey', 64], ['home', 52], ['family', 47], ['night', 33], ['sea', 28], ['dragon', 21]] },
+      month: { st: '540', pp: '1.7k', w: [['home', 212], ['journey', 198], ['family', 176], ['rain', 120], ['train', 96], ['moon', 80]] },
+      all: { st: '2.3k', pp: '7.9k', w: [['family', 903], ['home', 871], ['journey', 802], ['love', 644], ['city', 512], ['sea', 430]] }
+    }[s.period];
+    const max = statData.w[0][1];
+    const periods = [['week', 'Week'], ['month', 'Month'], ['all', 'All time']].map((p) => ({
+      label: p[1], bg: s.period === p[0] ? '#FFFFFF' : 'transparent', fg: s.period === p[0] ? '#000000' : '#D4D4D4',
+      pick: () => this.setState({ period: p[0] })
+    }));
+
+    const nav = (k) => (s.screen === k || (k === 'archive' && s.screen === 'detail') ? '#FFFFFF' : '#A6A6A6');
+    const hub = ['archive', 'detail', 'stats', 'showcase', 'community'];
+    const ready = !!(s.nick.trim() && s.terms);
+    const hasAnswer = !!s.answer.trim();
+
+    return {
+      isScan: s.screen === 'scan', isProfile: s.screen === 'profile', isLobby: s.screen === 'lobby',
+      isPrompt: s.screen === 'prompt', isGen: s.screen === 'gen', isResult: s.screen === 'result',
+      isHub: hub.indexOf(s.screen) >= 0, isArchive: s.screen === 'archive', isDetail: s.screen === 'detail',
+      isStats: s.screen === 'stats', isShowcase: s.screen === 'showcase', isCommunity: s.screen === 'community',
+      goScan: () => this.go('scan'), goProfile: () => this.go('profile'),
+      goLobby: () => { if (ready) this.go('lobby'); }, goPrompt: () => this.go('prompt'),
+      goGen: () => { if (hasAnswer) this.go('gen'); }, goResult: () => this.go('result'),
+      goArchive: () => this.go('archive'), goStats: () => this.go('stats'),
+      goShowcase: () => this.go('showcase'), goCommunity: () => this.go('community'),
+      nick: s.nick, email: s.email, terms: s.terms,
+      onNick: (e) => this.setState({ nick: e.target.value }),
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      onTerms: (e) => this.setState({ terms: e.target.checked }),
+      notReady: !ready, readyOpacity: ready ? '1' : '0.35',
+      readyHint: ready ? 'You’re all set.' : 'Add a nickname and accept the terms to continue.',
+      seconds: s.seconds, ringOffset: String(339.3 * (1 - s.seconds / 5)),
+      lobbyCount: s.joined + ' of 5 in the circle', slots,
+      lobbyHint: s.joined < 2 ? 'You’re alone for now. Invite a friend — if nobody arrives, the story starts anyway.' : 'Up to 5 people share one story. Anyone extra starts a new circle.',
+      invite: () => this.setState({ invited: true, joined: Math.max(s.joined, 2) }),
+      inviteLabel: s.invited ? 'Invite sent ✓' : 'Invite a friend',
+      answer: s.answer, onAnswer: (e) => this.setState({ answer: e.target.value }),
+      noAnswer: !hasAnswer, sendOpacity: hasAnswer ? '1' : '0.4', wTeam, suggestions, answerLen: s.answer.length,
+      progressPct: s.progress + '%', progressLabel: s.progress >= 100 ? 'Ready — your story is playing' : 'Generating video and narration… ' + s.progress + '%',
+      genDone: s.progress >= 100, whyChips, hasWhy: !!whyFound, whyPrompt: whyFound ? whyFound[1] : '',
+      nickDisplay: nick, withNames: others.join(', '), answerDisplay: hasAnswer ? '“' + s.answer.trim() + '”' : '“a green-eyed girl”',
+      share: () => this.setState({ shared: true }), shareLabel: s.shared ? 'Link copied ✓' : 'Share',
+      stories, cur, ranked, commentCount: s.comments.length,
+      periods, statStories: statData.st, statPeople: statData.pp,
+      words: statData.w.map((w) => ({ word: w[0], n: w[1], pct: Math.round(w[1] / max * 100) + '%' })),
+      reasons: [{ label: 'Vacation', pct: '34%' }, { label: 'Family', pct: '28%' }, { label: 'Work', pct: '22%' }, { label: 'A new life', pct: '16%' }],
+      comment: s.comment, onComment: (e) => this.setState({ comment: e.target.value }),
+      postComment: () => { const t = s.comment.trim(); if (!t) return; this.setState({ comment: '', comments: [{ who: nick, story: cur.title, text: t }].concat(s.comments) }); },
+      comments: s.comments,
+      navArchive: nav('archive'), navStats: nav('stats'), navShowcase: nav('showcase'), navCommunity: nav('community')
+    };
+  }
+}
+
+comp = new Component({ start: new URLSearchParams(location.search).get('s') || undefined });   // ?s=archive apre direttamente l'app
+render(); if (comp.componentDidMount) comp.componentDidMount();
+const fire = (e, name) => { let el = e.target; while (el && el !== root) { if (el._h && el._h[name]) { if (el.tagName === 'A') e.preventDefault(); if (!el.disabled) el._h[name](e); return; } el = el.parentNode; } };
+root.addEventListener('click', e => { const a = e.target.closest('a'); if (a) e.preventDefault(); fire(e, 'click'); });
+root.addEventListener('input', e => { if (e.target.type !== 'checkbox') fire(e, 'change'); });
+root.addEventListener('change', e => { if (e.target.type === 'checkbox') fire(e, 'change'); });
+/* dalla pagina del portfolio: salta all'installazione o all'app */
+window.ascGo = s => { comp.go(s); };
+const stage = document.getElementById('stage');
+const fit = () => { const k = Math.min(innerWidth / 390, innerHeight / 844); stage.style.transform = `translate(-50%,-50%) scale(${k})`; };
+fit(); addEventListener('resize', fit);
+}
+</script>
+</body>
+</html>
