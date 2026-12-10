@@ -75,7 +75,6 @@ window.PORTFOLIO = {
       "a-city-that-listens": [59, 10.9, 37.7],
       "stringhetto": [46, 124, 24],
       "cisitalia-era": [36, 42, 32],
-      "awa": [40, 100, 24.2],
       "meridiana": [73, 114, 23.9],
       "ferrari": [5, 78, 26]
     },
@@ -87,8 +86,7 @@ window.PORTFOLIO = {
       "cisitalia-era": [58, 44, 32],
       "ferrari": [6, 62, 26],
       "meridiana": [44, 70, 23.9],
-      "stringhetto": [18, 88, 24],
-      "awa": [66, 90, 24.2]
+      "stringhetto": [58, 88, 24]
     },
     // Gallery: seconda foto di ogni progetto [immagine, x in %, y in vw, larghezza in vw] (già alla scala della Gallery)
     photos2: {
@@ -97,7 +95,6 @@ window.PORTFOLIO = {
       "cisitalia-era": ["img/cis/cis-interior.jpg", 80.6, 20.8, 12.8],
       "luno": ["img/proto/luno-proto-06.jpg", 4.2, 67.7, 8.3],
       "ferrari": ["img/fer/fer-stone.jpg", 39.6, 4.2, 13.2],
-      "awa": ["img/process/awa-sketch.jpg", 27.8, 24.3, 12.5],
       "meridiana": ["img/film/mer.jpg", 27.8, 45.8, 11.8],
       "stringhetto": ["img/bts/strg-bars.jpg", 58.3, 41.7, 11.1]
     },
@@ -583,41 +580,6 @@ window.PORTFOLIO = {
       journey: null,
       sections: [],
       pages: []
-    },
-    {
-      id: "awa",
-      brief: ["At Politecnico di Milano: the cabin and interface of a Kei Car, the small Japanese city car.", "In Japan people show a public face and hold back their true feelings, and Kei Cars are merely functional.", "A cabin that wraps the body like a shell and responds to gestures, senses and textures.", "For people in Tokyo, a space of their own. The Kei Car becomes a form of self-expression."],
-      poem: "The car becomes a fourth dimension: not an escape from reality, but a space of mediation between the vitality of Tokyo and an inner world that often remains unspoken.",
-      mine: "In a group of five I worked on research, concept, sketches and illustrations, storytelling and presentation.",
-      title: "AWA",
-      kind: "Curricular project", // categoria: compare nella schedina e nei dettagli
-      type: "Automotive interface",
-      partner: "",
-      context: "Politecnico di Milano, Interior Car Design for the New Mobility",
-      teachers: "Mario Giuseppe Antonioli",
-      team: "Groups of 5",
-      year: "2025–2026",
-      software: ["figma", "procreate", "photoshop", "illustrator", "after-effects"], // icone in img/software (nomi come nella lista "software" in alto)
-      roles: ["Research", "Concept", "Sketching and illustration", "Storytelling and presentation"],
-      note: "",
-      intro: "Elevating the Kei Car from a functional means of transport to a platform for self-expression.",
-      text: [
-        "The project explores the Japanese cultural duality between tatemae, the socially composed public face, and honne, the authentic inner self that is often held back.",
-        "The car becomes a fourth dimension: not an escape from reality, but a space of mediation connecting the vitality of Tokyo with the depth of an inner world that often remains unspoken."
-      ],
-      cover: "img/covers/awa.jpg", focus: "50% 45%",
-      photo: "img/film/awa.jpg",
-      words: ["intimità", "vitalità", "corpo", "dialogo", "interiore", "spazio", "silenzio"],
-      journey: { question: "How does it feel?", from: "Tatemae", to: "Honne" },
-      sections: [
-        { before: "p-35", label: "Brief", title: "A fourth dimension",
-          text: "Honne is one’s true feelings, tatemae the public façade: key concepts for social harmony in Japan. AWA turns the cabin of a Kei Car into a space of mediation between the energy of Tokyo and an inner world that often stays silent." },
-        { before: "p-36", label: "Ergonomics", title: "The body at the centre",
-          text: "Posture and seating studies for a cabin that embraces the body like a shell." },
-        { before: "p-38", label: "Interaction", title: "Gestures, senses and textures",
-          text: "The system responds to gestures and different sensory modes, with a luminous piece of hardware that becomes the emotional heart of the cabin." }
-      ],
-      pages: ["p-34", "p-35", "p-36", "img/process/awa-sketch.jpg", "p-37", "p-38", "img/process/awa-orb.jpg", "p-39"]
     },
     {
       id: "lumen",

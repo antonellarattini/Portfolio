@@ -303,30 +303,6 @@ window.PORTFOLIO_IT = {
       ]
     },
 
-    "awa": {
-        brief: ["Al Politecnico di Milano: l’abitacolo e l’interfaccia di una Kei Car, la piccola auto urbana giapponese.", "In Giappone si mostra il volto pubblico e si trattengono i veri sentimenti, e le Kei Car sono solo mezzi funzionali.", "Un abitacolo che avvolge il corpo come un guscio e risponde a gesti, sensi e texture.", "Per chi vive Tokyo, uno spazio tutto suo. La Kei Car diventa espressione di sé."],
-        poem: "L’automobile diventa una quarta dimensione: non una fuga dalla realtà, ma uno spazio di mediazione fra la vitalità di Tokyo e un mondo interiore che spesso resta taciuto.",
-        mine: "In un gruppo di cinque ho lavorato a ricerca, concept, sketch e illustrazioni, storytelling e presentazione.",
-      kind: "Progetto curricolare",
-      type: "Interfaccia automotive",
-      team: "Gruppi da 5",
-      roles: ["Ricerca", "Concept", "Sketch e illustrazione", "Storytelling e presentazione"],
-      intro: "Trasformare la Kei Car da semplice mezzo di trasporto a piattaforma di espressione di sé.",
-      text: [
-        "Il progetto esplora la dualità culturale giapponese fra tatemae, il volto pubblico socialmente composto, e honne, il sé interiore autentico, spesso trattenuto.",
-        "L’auto diventa una quarta dimensione: non una fuga dalla realtà, ma uno spazio di mediazione che collega la vitalità di Tokyo con la profondità di un mondo interiore che spesso resta non detto."
-      ],
-      journey: { question: "Che sensazione dà?", from: "Tatemae", to: "Honne" },
-      sections: [
-        { label: "Brief", title: "Una quarta dimensione",
-          text: "Honne sono i propri veri sentimenti, tatemae la facciata pubblica: concetti chiave per l’armonia sociale in Giappone. AWA trasforma l’abitacolo di una Kei Car in uno spazio di mediazione fra l’energia di Tokyo e un mondo interiore che spesso resta in silenzio." },
-        { label: "Ergonomia", title: "Il corpo al centro",
-          text: "Studi di postura e di seduta per un abitacolo che avvolge il corpo come un guscio." },
-        { label: "Interazione", title: "Gesti, sensi e texture",
-          text: "Il sistema risponde ai gesti e a diverse modalità sensoriali, con un elemento hardware luminoso che diventa il cuore emotivo dell’abitacolo." }
-      ]
-    },
-
     "meridiana": {
         brief: ["Con Alessi: un oggetto per la cucina tra tradizione, risparmio di risorse e rituali quotidiani.", "In cucina il calore di pentole e padelle si disperde.", "Meridiana si appoggia su una pentola e ne usa il calore per scaldare, scongelare o cuocere, senza gas in più.", "Meno energia e meno tempo per chi cucina, un nuovo rituale per Alessi."],
         poem: "“Essere la Fabbrica dei Sogni, dove il design illumina i momenti quotidiani.” Cucinare è un rituale che attraversa le culture: Meridiana lo celebra con il calore che altrimenti andrebbe perso.",
