@@ -26,7 +26,7 @@ body{margin:0;font:9.5pt/1.45 var(--sans);color:var(--ink);-webkit-print-color-a
 .me .cols{position:absolute;left:84mm;right:12mm;top:96mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm}
 .me .lang{position:absolute;left:12mm;top:96mm;width:62mm}
 .me h2{font-size:15pt;margin:0 0 2mm;padding-bottom:2mm;border-bottom:.6pt solid var(--ink)}
-.icons{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm 2.5mm;padding:2mm 0 3mm;align-items:end}.icons img{height:9mm;width:auto;max-width:100%;margin:0 auto;display:block}
+.icons{display:flex;flex-wrap:wrap;gap:2mm 1.8mm;padding:2mm 0 3mm;align-items:flex-end}.icons img{height:6mm;width:auto;display:block}
 .row{padding:1.3mm 0;border-bottom:.4pt solid var(--line);font-size:7pt;line-height:1.35}
 .row b{font-weight:500;display:block}.row span{color:var(--mute)}
 /* indice */
@@ -55,7 +55,7 @@ body{margin:0;font:9.5pt/1.45 var(--sans);color:var(--ink);-webkit-print-color-a
 <script src="content.js"></script>
 <script>
 {
-const D=window.PORTFOLIO,P=D.projects;
+const D=window.PORTFOLIO,P=D.projects.filter(p=>!p.hidden);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n2=i=>'('+String(i+1).padStart(2,'0')+')';
 let h='';
