@@ -150,7 +150,7 @@ window.PORTFOLIO = {
   projects: [
     {
       id: "the-daily-crash",
-      brief: ["“The Daily Crash”: an upcycled collection and live performance for MFW 2026, reinterpreting the brand’s statement, Crash Tests.", "Airbags, seat belts and floor mats are made to protect, yet at the end of production they become scrap.", "Fifteen students, with VerySeri Studio, turned them into five looks, each with its own performance. I designed the performance and two of the looks.", "Volvo brings circularity to the runway, the audience lives a five-station performance. Featured in Vogue, Elle Decor and Esquire."],
+      brief: ["“The Daily Crash”: upcycled collection and live performance for MFW 2026, reinterpreting the brand’s statement Crash Tests."],
       poem: "We “crash” through ruptures in our plans, pressures and moments of instability that we go through every day, always reinventing the way we put ourselves back together.",
       client: "Volvo Studio Milano, Volvo Cars’ Milan space for bistrot and live events",
       mine: "I contributed designing the performance and two out of five looks, supporting production up to the show.",
@@ -171,7 +171,6 @@ window.PORTFOLIO = {
       },
       software: ["photoshop", "illustrator", "indesign"], // icone in img/software (nomi come nella lista "software" in alto)
       roles: ["Performance design", "Two of five looks", "Support to production"],
-      note: "Presented at Volvo Studio Milano during Milan Fashion Week, September 2026",
       intro: "What happens when you take a car apart to fill the living shapes of the body? An upcycled capsule collection and live performance made from Volvo Cars’ industrial scraps, presented during Milan Fashion Week 2026.",
       text: [
         "The Daily Crash reads the “crash” not as a physical impact, but as the everyday ruptures, pressures and moments of instability we go through, and the way we put ourselves back together.",
@@ -182,18 +181,9 @@ window.PORTFOLIO = {
       pageCover: "img/bts/dc-night-crash.jpg", // nella pagina la foto intera, non il ritaglio quadrato della home
       featured: "Vogue Italia · Elle Decor · Esquire", // riga piccola sotto la foto nella home
       photo: "img/film/dc.jpg",
-      role: {
-        label: "My role", title: "Two looks, from concept to the runway",
-        text: [
-          "With a team of 15 students from Politecnico di Milano, we conceived the whole project together: the story, the five stations and the collection.",
-          "We imagined a crash through five moments, turned into five looks each with their own performance: I designed the performance and two of the looks, and supported production up to the show."
-        ]
-      },
       lead: { // foto grande subito dopo il titolo, con una breve descrizione
         full: true, // foto a tutta larghezza
-        src: "img/bts/dc-night-car.jpg",
-        label: "The project", title: "When a car becomes a garment",
-        text: "15 students, one car taken apart, six months of work. The Daily Crash turns Volvo’s industrial scraps into a capsule collection about the small crashes of everyday life."
+        src: "img/bts/dc-night-car.jpg"
       },
       shots: [], // niente doppioni: la foto col cappello resta solo come copertina
       galleryHead: "The show",
@@ -201,8 +191,7 @@ window.PORTFOLIO = {
       headBelow: true, // la riga "The show · Courtesy" va sotto al titolo "Five stations, one performance"
       bts: [ // galleria del progetto: masonry: true = griglia a colonne per foto verticali e orizzontali
         {
-          label: "Milan Fashion Week · September 2026", title: "Five stations, one performance", masonry: true,
-          text: "During Milan Fashion Week the collection came to life as an immersive performance: performers, light and sound across five stations, from impact to suspension, from instability to regained protection.",
+          label: "Milan Fashion Week · September 2026", masonry: true,
           items: [
             { src: "img/shots/dc-look2.jpg" },
             { src: "img/bts/dc-night-names.jpg" },
@@ -216,8 +205,6 @@ window.PORTFOLIO = {
       galleryLink: { label: "Full photo gallery on Volvo Cars media", url: "https://www.volvocars.com/it/media/media-kits/59a2dd22d02b4a6994d3b4ce009ddfab/" },
       method: { // dopo la sezione Press: introduzione al metodo, poi le 4 tappe (sections) della linea a onda
         head: "Behind the looks",
-        label: "Workshop · From March 2026", title: "Six months at Volvo Studio",
-        text: "Volvo Studio Milano became an open classroom: lessons, reviews and talks with professionals from design, fashion and culture, guided by VerySeri Studio. This is how my two looks took shape, step by step.",
         items: [] // la foto del workshop sta, più piccola, accanto alla moodboard (tappa 01)
       },
       press: [ // carosello: shot = immagine dell'articolo (facoltativa)
@@ -248,7 +235,6 @@ window.PORTFOLIO = {
         },
         {
           label: "Stakeholders", title: "Our actors",
-          text: "Volvo Studio Milano gave the materials and the venue, Collettivo AAA the brief and the coordination, VerySeri Studio the technical production; fifteen students from Politecnico di Milano designed the story, the five stations and the looks.",
           items: [{ src: "img/proj/dc-actors.jpg" }]
         },
         {
@@ -270,15 +256,11 @@ window.PORTFOLIO = {
             { src: "img/proj/dc-look2-collage1.jpg" },
             { src: "img/proj/dc-look2-collage2.jpg" },
             { src: "img/proj/dc-look2-perf.jpg" },
-            { src: "img/proj/dc-look2-walk.jpg" },
-            { src: "img/process/dc-eth-1.jpg" },
-            { src: "img/process/dc-eth-2.jpg" },
-            { src: "img/process/dc-eth-3.jpg", wide: true }
+            { src: "img/proj/dc-look2-walk.jpg" }
           ]
         },
         {
-          label: "Realisation", title: "From the lab to the runway",
-          text: "Reviews with VerySeri Studio turned the sketches into real garments. With the whole team I supported production, up to the night of the show.",
+          label: "Realisation",
           items: [
             { src: "img/bts/dc-lab-2.jpg" }
           ]
@@ -748,33 +730,44 @@ window.PORTFOLIO = {
 
   // LOGO GALLERY: griglia in fondo alla galleria, loghi bianchi su nero.
   // project: id di un progetto = il logo si apre come pagina di progetto
-  // MEMO: la sezione fra Gallery e About me. Ogni box apre una pagina (#memo/slug).
-  // Ogni voce: slug (indirizzo), author, title (il titolo del libro), meta, themes (le parole chiave: in fondo compaiono i progetti collegati),
-  // body: le tue citazioni { q: "testo", by: "autore, opera" }; sul box compare la prima. Puoi aggiungere anche paragrafi di testo (stringhe).
+  // MEMO: la sezione fra Gallery e About me. Ogni box apre una pagina (#memo/slug) con solo le tue citazioni.
+  // Ogni voce: slug (indirizzo), author, title (il titolo del libro), body: le citazioni { q: "testo", by: "autore, opera" }.
+  // Una citazione lunga può avere più paragrafi: q: ["primo", "secondo"]. Sul box compare l’inizio della prima.
   // Per un tuo audio aggiungi audio: "audio/nome.mp3" alla voce.
   memo: {
     articles: [
       {
         slug: "calvino-lezioni-americane", author: "Italo Calvino", title: "Lezioni americane",
-        meta: "Garzanti, 1988", themes: ["molteplicità"],
         body: [
-          { q: "Ogni vita è un’enciclopedia, una biblioteca, un inventario d’oggetti, un campionario di stili, dove tutto può essere continuamente rimescolato e riordinato in tutti i modi possibili.", by: "Italo Calvino, Lezioni americane" }
+          { q: [
+            "Qualcuno potrà obiettare che più l’opera tende alla moltiplicazione dei possibili più s’allontana da quell’unicum che è il self di chi scrive, la sincerità interiore, la scoperta della propria verità.",
+            "Al contrario, rispondo, chi siamo noi, chi è ciascuno di noi se non una combinatoria d’esperienze, d’informazioni, di letture, d’immaginazioni? Ogni vita è un’enciclopedia, una biblioteca, un inventario d’oggetti, un campionario di stili, dove tutto può essere continuamente rimescolato e riordinato in tutti i modi possibili."
+          ], by: "Italo Calvino, Lezioni americane" }
         ]
       },
       {
         slug: "eco-vertigine-della-lista", author: "Umberto Eco", title: "La vertigine della lista",
-        meta: "Bompiani, 2009", themes: ["molteplicità"],
         body: [
-          { q: "La lista può essere presente anche in opere non verbali: anche opere figurative o persino musicali possono essere tali da suggerire una continuazione del quadro o del brano.", by: "Umberto Eco, La vertigine della lista" },
-          { q: "Una collezione, un tesoro, un museo possono essere considerati una specie di lista materiale che ha la possibilità di incrementarsi indefinitamente.", by: "Umberto Eco, La vertigine della lista" }
+          { q: "La lista può essere presente anche in opere non verbali: anche opere figurative o persino musicali possono essere tali da suggerire una continuazione infinita oltre i confini del quadro o del brano. La lista può essere usata come esempio o campione di un insieme immensamente grande o sconosciuto, che non si riesce a descrivere altrimenti (l’indicibile) [...]. Una collezione, un tesoro, un museo possono essere considerati una specie di lista materiale che ha la possibilità di incrementarsi indefinitamente [...]. Di un oggetto si può dare una definizione per essenza (che lo dichiara come individuo di una data specie, inserito in un sistema o classificazione gerarchica), oppure una definizione per proprietà, che è appunto una lista ed è potenzialmente infinita.", by: "Umberto Eco, La vertigine della lista" }
         ]
       },
       {
         slug: "mendini-alchimia", author: "Alessandro Mendini", title: "Alchimia",
-        meta: "Studio Alchimia, Milan", themes: ["intimità", "sacralità"],
         body: [
-          { q: "Per Alchimia il progetto è delicato, non si impone, ma affianca e accompagna dolcemente l’andamento della vita e della morte delle persone cui quel progetto piace.", by: "Alessandro Mendini" },
-          { q: "La “bellezza” dell’oggetto consiste nell’amore e nella magia con cui esso viene proposto, nell’anima che esso contiene.", by: "Alessandro Mendini" }
+          { q: [
+            "Per il gruppo Alchimia oggi è importante l’atto del “disegnare”. Disegnare, ovvero emettere segni, non è “design” e non è “progetto”: è invece un libero e continuo movimento del pensiero, quando si esprime visivamente. Un movimento “motivato”.",
+            "Per Alchimia la memoria e la tradizione sono importanti. Ma il nuovo disegno è autonomo da ogni cedimento retorico, che Alchimia raggela e decanta in uno stile formalistico e caleidoscopico.",
+            "Per Alchimia il suo compito di gruppo che disegna è quello di consegnare agli altri una testimonianza del “pensiero sentimentale”. La motivazione del lavoro non sta nella sua efficienza pratica, la “bellezza” dell’oggetto consiste nell’amore e nella magia con cui esso viene proposto, nell’anima che esso contiene.",
+            "Per Alchimia vale la despecializzazione, ovvero l’ipotesi che debbano convivere metodi di ideazione e di produzione “confusi”, dove possano mescolarsi artigianato, industria, informatica, tecniche e materiali attuali e inattuali.",
+            "Per Alchimia l’uomo e la donna di oggi vivono in stato di turbolenza e di squilibrio, ma sopratutto la caratteristica della loro vita è quella del “dettaglio”: frammenti organizzativi, umani, industriali, politici, culturali... Quest’epoca di transizione li vede immersi nella paura indefinita dovuta alla scomparsa di molti valori considerati come certi. Occorre ritrovare se stessi, Alchimia lavora sui valori considerati negativi, della debolezza, del vuoto, dell’assenza e del profondo, oggi intesi come cose laterali rispetto a ciò che è esteriore, pieno e violento, come cose da rimuovere.",
+            "Se la labilità dei tempi non permette che esistano obiettivi certi, se anche la filosofia sembra chiusa al futuro, se è impossibile pensare a trasformazioni generali e razionali, il gruppo di Alchimia si concentra in se stesso, cerca dettagli di pensiero dentro di sé, con la sola intenzione di segnalare la sua vocazione poetica. Svolge il suo atto di introversione, il suo arbitrio creativo minimale, al di là di qualsiasi giudizio. Questa è la “nuova moralità” di Alchimia.",
+            "Per Alchimia le discipline non interessano quando sono considerate all’interno delle loro regole. Anzi, è importante indagare nei grandi spazi liberi esistenti fra di essere.",
+            "Per Alchimia non bisogna mai sapere se si sta facendo scultura, architettura, pittura, arte applicata, teatro o altro ancora. Il progetto agisce ambiguamente al di fuori del progetto stesso, in uno stato di spreco, di indifferenza disciplinare, dimensionale e concettuale: il progetto è solo ginnastica del disegno.",
+            "Per Alchimia vale il concetto di “variazione”. Data l’insufficienza del disegno a fronteggiare il mondo, il disegno stesso diventa un’opera continua, senza principio, senza fine e senza giustificazione. I giochi linguistici e di comportamento si intrecciano, si combinano e si ripetono all’infinito nell’immagine bidimensionale e tridimensionale dell’oggetto disegnato, in un sistema di ordinato disordine, valido solo “all’interno di sé”. L’aspetto visivo vince sulla radice culturale e sulla motivazione, vale l’immagine depurata, raffreddata e “staccata” dal peso antropologico e rituale dell’artista. L’errare indeterminato della fantasia dà luogo alla costruzione di un meccanismo rappresentativo, nell’attitudine eterna dell’uomo, che Alchimia fa propria, a ridisegnare incessantemente l’immagine del mondo e le sue matrici ornamentali.",
+            "Per Alchimia gli oggetti devono essere assieme “normali” e “anormali”. La loro componente di qualunquismo li fa confluire nel quotidiano, nel reale e nel bisogno di appiattimento, la loro componente di eccezione li toglie dalla consuetudine e li collega al bisogno dell’imprevisto, dell’incidente, della differenza, della trasgressione.",
+            "Per Alchimia il disegno è un ciclo: tutto quanto accadrà è già avvenuto, e la fantasia individuale, base della sopravvivenza del mondo, può percorrere in tutti i sensi ogni cultura e luogo, purché operi in maniera innamorata.",
+            "Per Alchimia il progetto è delicato, non si impone, ma affianca e accompagna dolcemente l’andamento della vita e della morte delle persone cui quel progetto piace."
+          ], by: "Alessandro Mendini, 1984" }
         ]
       }
     ]
@@ -782,7 +775,7 @@ window.PORTFOLIO = {
   logoGallery: { // url: link all'organizzazione (Instagram, sito); se manca, "project" apre la pagina del progetto
     label: "Freelance",
     title: "Brand Identity",
-    text: "As a freelance graphic designer, together with Federico Carotta I create brand identities for professionals, companies and SMEs, mainly in the Trentino area.",
+    text: "As a graphic designer, together with Federico Carotta I create brand identities for professionals, companies and SMEs.",
     items: [
       { src: "img/logowork/lumen.png", name: "Lumen Ensemble", project: "lumen", url: "", scale: 0.68 },
       { src: "img/logowork/officina27.png", name: "Officina27", url: "" },
