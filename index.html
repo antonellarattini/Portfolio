@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antonella Rattini · Portfolio</title>
 <link rel="artifact-thumbnail" href="img/thumb.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&display=swap" rel="stylesheet">
@@ -102,6 +105,7 @@ nav .sep{margin:0 .45em;color:var(--line)}
 .net.hov svg.threads path:not(.hot){opacity:0}
 .ph{transition:opacity .35s,filter .35s}
 .pn{position:absolute;z-index:2;cursor:pointer}
+.pn .pf{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:12px;color:var(--ink);opacity:.62}.pn .pf .lo{zoom:.72;white-space:nowrap}
 .pn .fr{position:relative;overflow:hidden;background:transparent}
 .pn .fr.empty{aspect-ratio:16/10;border:1px dashed #b9b8b2;display:flex;align-items:center;justify-content:center;font:11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--mute);background:var(--bg)}
 .pn .fr img:not(.c){opacity:.9;transition:opacity .5s}
@@ -255,6 +259,7 @@ nav .sep{margin:0 .45em;color:var(--line)}
 .brf{margin:clamp(22px,2.4vw,34px) 0 0;padding:0}.brf>div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 20px;padding:14px 0 16px;border-top:1px solid var(--line)}.brf>div:last-child{border-bottom:1px solid var(--line)}.brf dt{font:12px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding-top:3px}.brf dt span{display:inline-block;min-width:2.2em;color:var(--ink)}.brf dd{margin:0;line-height:1.55}.brf+.mute{margin-top:14px}.about-p .poe{font-size:clamp(19px,1.6vw,24px);line-height:1.4;letter-spacing:-.01em;font-weight:300;margin:clamp(30px,3.2vw,48px) 0 0;padding-left:18px;border-left:1px solid var(--ink)}.brf.mine{margin-top:clamp(26px,2.8vw,40px)}
 @media(max-width:600px){.brf>div{grid-template-columns:1fr;gap:6px 0}}
 .about-p p{margin:0 0 12px}
+.about-p .poe{margin-top:0}.about-p .brf{margin-top:clamp(26px,2.8vw,44px)}.facts .pnote{font-size:13px;margin:18px 0 0}
 .duo{align-items:end;padding-bottom:20px}
 .duo .a{grid-column:1/6}.duo .b{grid-column:6/13}
 .duo .ph{overflow:hidden;background:var(--soft)}
@@ -262,6 +267,8 @@ nav .sep{margin:0 .45em;color:var(--line)}
 .duo img{width:100%;height:100%;object-fit:cover}
 .plates{display:grid;gap:20px;padding:0 var(--pad) 20px}
 .plate{position:relative;background:var(--soft);cursor:zoom-in}
+.pgrp{display:flex;gap:20px;align-items:flex-start;justify-content:center}.pgrp .plate{margin:0;min-width:0;background:none}.pgrp img{width:100%;height:auto;display:block}
+@media(max-width:700px){.pgrp{flex-direction:column;gap:12px}.pgrp .plate{flex:none!important;width:100%;max-width:none!important}}
 .plate span{position:absolute;right:12px;bottom:10px;font-size:11px;color:#fff;mix-blend-mode:difference}
 .soon{margin:0 var(--pad);display:grid;place-items:center;aspect-ratio:16/7;border:1px dashed var(--mute);color:var(--mute);font-size:14px;text-align:center;padding:20px}
 .soon b{display:block;font-family:var(--serif);font-weight:300;letter-spacing:-.045em;font-size:clamp(28px,3vw,44px);color:var(--ink);margin-bottom:6px}
@@ -299,7 +306,10 @@ nav .sep{margin:0 .45em;color:var(--line)}
 .pcov{padding-bottom:20px;align-items:end}.pcov figure{grid-column:1/8!important}.pcov .side{grid-column:9/13}.pcov .side .lbl{font-size:13px;margin:0 0 14px}.pcov .side h2{margin:0 0 18px;font-size:clamp(28px,2.8vw,44px);line-height:1.04;text-wrap:balance}.pcov .side p{font-size:15px;margin:0 0 12px}
 @media(max-width:700px){.pcov figure,.pcov .side{grid-column:1/-1!important}}
 .pcov.full figure{grid-column:1/-1!important;margin:0 calc(-1 * var(--pad))}.pcov.full .side{grid-column:1/9;padding-top:clamp(30px,4vw,60px)}@media(max-width:700px){.pcov.full .side{grid-column:1/-1}}
-.pcov.lead{padding-bottom:clamp(40px,6vw,90px)}.pcov.lead .ph{cursor:zoom-in}
+.pcov.lead{padding-bottom:clamp(40px,6vw,90px)}.pcov.lead.nofig .side{padding-top:0}
+.vid.first{padding-top:clamp(8px,1.5vw,20px)}.vid.first .vbox,.vid.first .vcap{grid-column:1/13}.vid.first .vbox{max-height:84vh}.phero{margin:clamp(8px,1.5vw,20px) 0 0}.phero img{display:block;width:100%;aspect-ratio:16/8.4;max-height:84vh;object-fit:cover}
+.duo.solo .a{display:none}.duo.solo .b{grid-column:1/-1}.duo.solo .b .ph{aspect-ratio:auto}.duo.solo img{height:auto}
+@media(max-width:700px){.phero img{aspect-ratio:4/3.4}}.pcov.lead .ph{cursor:zoom-in}
 figcaption,.shots .cap{font:11px var(--mono);color:var(--mute);margin-top:8px;letter-spacing:.02em}
 .shots{padding:0 var(--pad)}.shots .sec{padding-left:0;padding-right:0}
 .shots .gr{display:grid;grid-template-columns:7fr 5fr;gap:20px;align-items:stretch}
@@ -370,10 +380,11 @@ figcaption,.shots .cap{font:11px var(--mono);color:var(--mute);margin-top:8px;le
 .sk .s1{grid-column:1/6;aspect-ratio:4/5}.sk .s2{grid-column:7/13;aspect-ratio:4/3;margin-top:18%}.sk .s3{grid-column:3/9;aspect-ratio:16/9}
 
 /* ===== cv ===== */
-.cvtop{padding-top:clamp(48px,7vw,110px);padding-bottom:20px;align-items:start}
+.cvtop{padding-top:clamp(48px,7vw,110px);padding-bottom:clamp(60px,7vw,120px);align-items:start}
 .cvtop h1{grid-column:1/7;margin:0;font-size:clamp(52px,7vw,116px);line-height:.95}
-.cvtop h1{grid-row:1}.cvtop .cvin{grid-column:7/13;grid-row:1/3}
-.cvtop .pic{grid-column:1/5;grid-row:2;margin-top:clamp(20px,3vw,44px)}.cvtop .pic img{width:100%;height:auto;display:block}
+.cvtop h1{grid-row:1;grid-column:5/13}.cvtop .cvin{grid-column:5/12;grid-row:2;margin-top:clamp(18px,2.4vw,36px)}
+.cvtop .pic{grid-column:1/4;grid-row:1/3;margin-top:clamp(7px,.95vw,15px);align-self:stretch;position:relative;min-height:200px}.cvtop .pic img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+@media(max-width:700px){.cvtop .pic img{position:static;height:auto!important}.cvtop .pic{min-height:0}}.cvtop .pic img{width:100%;height:auto;display:block}
 .cvtop .lead{font-size:clamp(18px,1.6vw,22px);line-height:1.35;margin:10px 0 0}
 .cvtop .bio{font-size:14px;line-height:1.5;color:var(--mute);margin:18px 0 0;max-width:40em}
 .cv{padding-bottom:clamp(56px,8vw,120px)}
@@ -398,6 +409,15 @@ figcaption,.shots .cap{font:11px var(--mono);color:var(--mute);margin-top:8px;le
 @media (max-width:700px){.swg{grid-template-columns:1fr;gap:0}.swg .icons{padding:6px 0 10px}}
 
 /* ===== contact ===== */
+.talkw{padding:0 var(--pad)}
+.talk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:end;padding:clamp(44px,6vw,96px) 0 clamp(48px,6vw,100px);border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.talk .lbl{grid-column:1/3;font-size:13px;margin:0;align-self:start;padding-top:.6em}
+.talk b{grid-column:3/11;font-weight:300;font-size:clamp(52px,7.4vw,120px);line-height:.95;letter-spacing:-.03em}
+.talk small{display:block;font:15px/1.4 var(--sans);letter-spacing:0;color:var(--mute);margin-top:18px}
+.talk i{grid-column:11/13;justify-self:end;font-style:normal;font-size:clamp(40px,4.4vw,72px);line-height:1;transition:transform .3s ease}
+.talk:hover i{transform:translateX(10px)}
+@media(max-width:700px){.talk .lbl,.talk b{grid-column:1/-1}.talk i{grid-column:1/-1;justify-self:start}}
+@media(min-width:701px){:root{--pad:max(6.5vw,32px)}}
 .ct{padding-top:clamp(48px,8vw,130px);padding-bottom:clamp(60px,9vw,140px);align-items:end}
 .ct .pic{grid-column:1/5}
 .ct .pic img{width:100%;height:auto;display:block}
@@ -532,10 +552,10 @@ header{transition:transform .3s ease}header.hid{transform:translateY(-100%)}
     </section>
     <div class="net hg" id="hg"></div>
     <section class="hin" id="hin"></section>
-    <section class="feat" id="feat" aria-label="Featured on"><p class="lbl">Featured on</p><div class="fm"><div class="rw"></div></div></section>
     <div class="net hg" id="hg2"></div>
     <div class="hall"><a href="#gallery" id="hall"><span>See all projects</span> <i>→</i></a></div>
     <section class="lgg" id="lgg"></section>
+    <div class="talkw" id="htalk"></div>
   </div>
   <div class="view" id="v-gallery">
     <div class="net" id="net"><svg class="threads" id="threads" aria-hidden="true"></svg></div>
@@ -558,6 +578,7 @@ header{transition:transform .3s ease}header.hid{transform:translateY(-100%)}
   <div class="c" id="lbc"></div>
 </div>
 
+<script src="img/proj/sizes.js"></script>
 <script src="content.js"></script>
 <script src="content-it.js"></script>
 <script>
@@ -606,11 +627,15 @@ document.querySelectorAll('.lng a').forEach(a => {
 }); // hidden: true nasconde un progetto senza cancellarlo
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const FEAT_HTML = '<a href="https://www.nowtv.it/streaming/viaggi-di.segno-storie-di-bellezza-e-creativita-italiana/skyarte_d37bdeb4d6b34e078711c001578f6600/seasons/1/episodes/ep6-episode-6/R_584213_HD" target="_blank" rel="noopener" class="lo sky" title="Sky Arte · Viaggi Di.Segno, episode 6">Sky <i>Arte</i></a><a href="https://www.vogue.it/article/the-daily-crash-volvo-studio-milano-fashion-design-sostenibile" target="_blank" rel="noopener" class="lo vog" title="Vogue Italia · The Daily Crash">Vogue</a><a href="https://www.elledecor.com/it/lifestyle/a73846802/the-daily-crash-progetto-volvo-studio-milano/" target="_blank" rel="noopener" class="lo ell" title="Elle Decor Italia · The Daily Crash">Elle <i>Decor</i></a><a href="https://www.esquire.com/it/stile/moda-uomo/a73937827/volvo-the-daily-crash-moda-politecnico-materiali-auto-ex60/" target="_blank" rel="noopener" class="lo esq" title="Esquire Italia · The Daily Crash">Esquire</a><a href="https://www.youtube.com/watch?v=ocNtuZsWS6g" target="_blank" rel="noopener" class="lo meg" title="Megapixel × Ventana">Megapixel <i>× Ventana</i></a>';   // Featured on: testate piccole, ognuna apre il suo articolo
-{ const r = document.querySelector('#feat .rw'); if (r) r.innerHTML = [0, 1, 2, 3].map(k => k ? FEAT_HTML.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ') : FEAT_HTML).join(''); }
+// niente più fascia "Featured on": le testate stanno, piccole, sotto la foto del loro progetto in home
+const FEAT_BY = (() => { const o = {}; FEAT_HTML.split('</a>').filter(x => x.includes('<a ')).forEach(a => { const id = /Sky|Megapixel/.test(a) ? 'a-city-that-listens' : 'the-daily-crash'; (o[id] = o[id] || []).push(a.replace(/<a [^>]*class="([^"]+)"[^>]*>/, '<span class="$1">') + '</span>'); }); return o; })();
 const n2 = i => '(' + String(i + 1).padStart(2, '0') + ')';
 const $ = id => document.getElementById(id);
 const galOn = () => $('v-gallery').classList.contains('on');
 const pageSrc = p => p.includes('/') ? p : 'img/pages/' + p + '.jpg';
+/* "g:nome+nome" nelle pages = una riga di foto/grafiche da img/proj (proporzioni in img/proj/sizes.js) */
+const gImgs = g => g.slice(2).split('+').map(n => n.includes('/') ? n : 'img/proj/' + n + '.jpg');
+const gAr = s => (window.PROJ_AR || {})[s.split('/').pop().replace(/\.\w+$/, '')] || 1.4;
 const color = src => src.replace(/\.jpg$/, '-c.jpg');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -688,6 +713,7 @@ const HF = H.float || H.photos;
 const HB = H.floatBreak || 34, hgOne = (o, k) => { let [x, y, w] = HF[o.p.id] || H.photos[o.p.id]; if (k >= 2) y -= HB;
   return `<div class="pn${k % 2 ? ' alt' : ''}" data-i="${o.i}" tabindex="0" role="link" aria-label="${esc(o.p.title)}" style="left:${x}%;top:${y}vw;width:${w}vw;--bd:${(9 + (k * 37 % 7)).toFixed(1)}s;--bl:-${(k * 1.7).toFixed(1)}s">
     ${o.p.photo ? `<div class="fr"><img src="${esc(color(o.p.photo))}" alt="${esc(o.p.title)}"><img class="c" src="${esc(color(o.p.photo))}" alt="" loading="lazy"></div>` : `<div class="fr empty"><span>${T('Image coming soon')}</span></div>`}
+    ${FEAT_BY[o.p.id] ? `<div class="pf" aria-label="Featured on">${FEAT_BY[o.p.id].join('')}</div>` : ''}
     <span class="cap">${n2(o.i)} ${esc(o.p.title)}</span></div>`; };
 $('hg').innerHTML = shown.slice(0, 2).map((o, k) => hgOne(o, k)).join('');
 $('hg2').innerHTML = shown.slice(2).map((o, k) => hgOne(o, k + 2)).join('');
@@ -1153,6 +1179,11 @@ if (D.email) ctRows.push(`<li><a href="mailto:${esc(D.email)}"><b>${esc(D.email)
 if (D.phone) ctRows.push(`<li><a href="tel:${esc(D.phone.replace(/\s/g, ''))}"><b>${esc(D.phone)}</b><i>→</i></a></li>`);
 if (D.linkedin) ctRows.push(`<li><a href="${esc(D.linkedin)}" target="_blank" rel="noopener"><b>LinkedIn</b><i>↗</i></a></li>`);
 if (D.instagram) ctRows.push(`<li><a href="${esc(D.instagram)}" target="_blank" rel="noopener"><b>Instagram</b><i>↗</i></a></li>`);
+/* fine della home e di About me: invito a scrivermi, porta alla pagina contatti */
+const talkHtml = () => `<a class="talk" href="#contact"><p class="lbl">${T('Contact')}</p><b class="serif">${T('Let’s talk')}${D.email ? `<small>${esc(D.email)}</small>` : ''}</b><i aria-hidden="true">→</i></a>`;
+$('htalk').innerHTML = talkHtml();
+$('v-cv').insertAdjacentHTML('beforeend', `<div class="talkw">${talkHtml()}</div>`);
+
 $('v-contact').innerHTML = `<div class="grid ct">
   <div class="pic"><img src="img/covers/portrait.jpg" alt="${T('Portrait of')} ${esc(D.name)}"></div>
   <div class="tx"><h1 class="serif">${T('Get in touch')}</h1><ul>${ctRows.join('')}</ul><p class="mute" style="margin-top:18px;font-size:14px">${esc(D.based)}</p></div>
@@ -1269,12 +1300,15 @@ const docsHtml = (p, k) => [].concat(p.docs || []).map(d => `<div class="inside 
 /* Cisitalia: subito sotto al brief, sketch degli interni + moodboard ritagliata con la citazione */
 const moodHtml = (p, k) => p.mood ? `<div class="inside mood"><div class="sec"><p class="lbl">${esc(p.mood.label)}</p><h2 class="serif">${esc(p.mood.title || '')}</h2>${p.mood.quote ? `<blockquote>“${esc(p.mood.quote)}”${p.mood.source ? `<cite>${esc(p.mood.source)}</cite>` : ''}</blockquote>` : ''}</div>
     <div class="ins mas">${p.mood.items.map(x => `<figure class="plate${x.wide ? ' wide' : ''}" data-k="${k++}"><img src="${esc(x.src)}" alt="${esc(x.alt || '')}" loading="lazy"></figure>`).join('')}</div></div>` : '';
-const leadHtml = p => p.lead ? `<div class="grid pcov lead${p.lead.full ? ' full' : ''}"><figure><div class="ph plate" data-k="0"><img src="${esc(p.lead.src)}" alt="${esc(p.title)}"></div>${p.lead.cap ? `<figcaption>${esc(p.lead.cap)}</figcaption>` : ''}</figure><div class="side"><p class="lbl">${esc(p.lead.label || '')}</p><h2 class="serif">${esc(p.lead.title || '')}</h2>${p.lead.text ? `<p>${esc(p.lead.text)}</p>` : ''}</div></div>` : '';
+/* la prima immagine del progetto, in apertura, prima del titolo e dei dettagli */
+const heroSrc = p => p.hero || (p.lead && p.lead.src) || p.cover || '';
+const heroHtml = p => heroSrc(p) ? `<div class="phero"><img src="${esc(heroSrc(p))}" alt="${esc(p.title)}" style="object-position:${esc(p.heroFocus || p.focus || '50% 50%')}"></div>` : '';
+const leadHtml = p => p.lead && heroSrc(p) === p.lead.src ? `<div class="grid pcov lead full nofig"><div class="side"><p class="lbl">${esc(p.lead.label || '')}</p><h2 class="serif">${esc(p.lead.title || '')}</h2>${p.lead.text ? `<p>${esc(p.lead.text)}</p>` : ''}</div></div>` : p.lead ? `<div class="grid pcov lead${p.lead.full ? ' full' : ''}"><figure><div class="ph plate" data-k="0"><img src="${esc(p.lead.src)}" alt="${esc(p.title)}"></div>${p.lead.cap ? `<figcaption>${esc(p.lead.cap)}</figcaption>` : ''}</figure><div class="side"><p class="lbl">${esc(p.lead.label || '')}</p><h2 class="serif">${esc(p.lead.title || '')}</h2>${p.lead.text ? `<p>${esc(p.lead.text)}</p>` : ''}</div></div>` : '';
 const logosHtml = p => `<div class="lgw">${p.logos.map(x => `<figure><div class="tile"><img src="${esc(x.src)}" alt="${esc(x.name)} logo" loading="lazy"></div><figcaption><b>${esc(x.name)}</b>${x.note ? ` · ${esc(x.note)}` : ''}</figcaption></figure>`).join('')}</div>`;
 const shotsHtml = p => {
   const sh = p.shots, r = p.role;
   const side = r ? `<div class="side"><p class="lbl">${esc(r.label)}</p><h2 class="serif">${esc(r.title)}</h2>${(r.text || []).map(t => `<p>${esc(t)}</p>`).join('')}</div>` : '';
-  return `${p.cover && !p.coverOff ? `<div class="grid pcov${p.coverFull ? ' full' : ''}">${fig({ src: p.pageCover || p.cover, alt: p.title, cap: p.coverCredit })}${side}</div>` : side}
+  return `${p.cover && !p.coverOff && (p.pageCover || p.cover) !== heroSrc(p) ? `<div class="grid pcov${p.coverFull ? ' full' : ''}">${fig({ src: p.pageCover || p.cover, alt: p.title, cap: p.coverCredit })}${side}</div>` : side}
     <div class="shots" style="padding-top:clamp(40px,6vw,90px)">
     ${sh.length ? `<div class="gr${sh.length === 2 ? ' two' : sh.length === 1 ? ' one' : ''}"><div class="l">${sh.filter((x, k) => k !== 1).map(x => fig(x)).join('')}</div>${sh[1] ? fig(sh[1], 'r') : ''}</div>` : ''}${p.galleryLink ? `<a class="glink" href="${esc(p.galleryLink.url)}" target="_blank" rel="noopener">${esc(p.galleryLink.label)} <i>↗</i></a>` : ''}</div>${insideHtml(p)}`;
 };
@@ -1329,31 +1363,38 @@ function project(i) {
   const p = P[i];
   let k2 = (i + 1) % P.length; while (P[k2].draft && k2 !== i) k2 = (k2 + 1) % P.length;
   const nx = P[k2];
-  const facts = [['Category', p.kind], ['Type', p.type], ['Partner', p.partner], ['Context', p.context], ['Faculty', p.teachers], ['Team', p.team], ['Role', (p.roles || []).join(', ')], ['Year', p.year], ['Featured on', (p.press || []).filter(x => !x.official).map(x => x.name).join(', ')]]
+  const facts = [['Category', p.pdfFacts ? '' : p.kind], ['Type', p.type], ['Partner', p.partner], ['Context', p.context], ['Faculty', p.teachers], ['Team', p.team], ['Role', p.pdfFacts ? p.mine : (p.roles || []).join(', ')], ['Year', p.year], ['Featured on', p.featuredOn || (p.press || []).filter(x => !x.official).map(x => x.name).join(', ')]]
     .filter(f => f[1]).map(f => `<tr><td>${esc(T(f[0]))}</td><td>${esc(f[1])}</td></tr>`).join('');
-  const pg = p.pages || [], tok = g => /^(sk:|proto:|row:|docs$)/.test(g), pgl = pg.filter(g => !tok(g)); // "sk:<id>" schizzo che si disegna, "proto:<cartella>" prototipo navigabile, "docs" galleria docs in quel punto
-  const dPg = !p.noDuo && pg[0] && !tok(pg[0]) ? pg[0] : null, rest = dPg ? pg.slice(1) : pg;
+  const pg = p.pages || [], tok = g => /^(sk:|proto:|row:|docs$)/.test(g), isG = g => g.startsWith('g:'), pgl = pg.flatMap(g => isG(g) ? gImgs(g) : tok(g) ? [] : [g]); // "sk:<id>" schizzo che si disegna, "proto:<cartella>" prototipo navigabile, "docs" galleria docs in quel punto
+  const dPg = !p.noDuo && pg[0] && !tok(pg[0]) && !isG(pg[0]) ? pg[0] : null, rest0 = dPg ? pg.slice(1) : pg;
+  // firstPage: la prima tavola (con il suo testo) subito dopo l'intestazione, prima delle foto in alto
+  const pg1 = p.firstPage && rest0[0] && !tok(rest0[0]) ? rest0[0] : null, rest = pg1 ? rest0.slice(1) : rest0;
   plates = (p.inside || p.bts || p.method || (p.lead && !pgl.length)) ? [...(p.lead ? [p.lead.src] : []), ...[...(p.inside || []), ...(p.bts || []), ...methodGroups(p)].flatMap(g => g.items.map(x => x.src))] : pgl; const mk = plates.length; if (p.mood) plates = [...plates, ...p.mood.items.map(x => x.src)]; const dk = plates.length; if (p.docs) plates = [...plates, ...[].concat(p.docs).flatMap(d => d.items.map(x => x.src))]; curTitle = p.title;
+  const grpHtml = (g, lazy) => { const s = gImgs(g); return `<div class="pgrp n${s.length}">${s.map(x => { const a = gAr(x); return `<figure class="plate" data-k="${pgl.indexOf(x)}" style="flex:${a} 1 0;${s.length === 1 ? `max-width:calc(${a} * 86vh)` : ''}"><img src="${esc(x)}" alt="${esc(p.title)}"${lazy ? ' loading="lazy"' : ''}></figure>`; }).join('')}</div>`; };
+  const solo = p.cover && p.cover === heroSrc(p);   // la copertina è già in apertura: accanto resta solo la prima tavola
+  const vTop = p.video && (p.video.poster || p.photo || p.cover) === heroSrc(p);   // se l'anteprima del video è la copertina, in apertura c'è il video
   $('v-project').innerHTML = `
-    ${p.sketchFirst ? pskHtml(p) : ''}
+    ${vTop ? videoHtml(p).replace('class="grid vid"', 'class="grid vid first"') : heroHtml(p)}
     <div class="grid ph-top">
       <a class="back" href="#" aria-label="${T('Back to gallery')}">←</a>
       <span class="num">${n2(i)}</span>
       <h1 class="serif">${esc(p.title)}</h1>
-      <div class="facts"><table>${facts}${(p.software || []).length ? `<tr><td>${T('Software')}</td><td><div class="pso">${p.software.map(n => `<img src="img/software/${esc(n)}.png" alt="${esc(n.replace(/-/g, ' '))}" title="${esc(n.replace(/-/g, ' '))}">`).join('')}</div></td></tr>` : ''}</table></div>
-      <div class="about-p"><p class="lead">${esc(p.intro)}</p>${p.brief ? `<dl class="brf">${['Brief'].map((l, k) => p.brief[k] ? `<div><dt><span>0${k + 1}</span>${esc(T(l))}</dt><dd>${esc(p.brief[k])}</dd></div>` : '').join('')}</dl>${p.poem ? `<p class="poe">${esc(p.poem)}</p>` : ''}${p.mine ? `<dl class="brf mine"><div><dt>${esc(T('My contribution'))}</dt><dd>${esc(p.mine)}</dd></div></dl>` : ''}` : (p.text || []).map(t => `<p>${esc(t)}</p>`).join('')}${p.note ? `<p class="mute">${esc(p.note)}</p>` : ''}</div>
+      <div class="facts"><table>${facts}${(p.software || []).length ? `<tr><td>${T('Software')}</td><td><div class="pso">${p.software.map(n => `<img src="img/software/${esc(n)}.png" alt="${esc(n.replace(/-/g, ' '))}" title="${esc(n.replace(/-/g, ' '))}">`).join('')}</div></td></tr>` : ''}</table>${p.note ? `<p class="mute pnote">${esc(p.note)}</p>` : ''}</div>
+      <div class="about-p">${p.brief ? `${p.poem ? `<p class="poe">${esc(p.poem)}</p>` : ''}<dl class="brf"><div><dt>${esc(T('Brief'))}</dt><dd>${esc(p.brief[0])}</dd></div></dl>` : (p.text || []).map(t => `<p>${esc(t)}</p>`).join('')}</div>
     </div>
-    ${p.sketchFirst ? '' : pskHtml(p)}
-    ${videoHtml(p)}
+    ${pskHtml(p)}
+    ${vTop ? '' : videoHtml(p)}
+    ${pg1 ? flowHtml(p) : ''}
+    ${pg1 ? `<div class="plates first">${secs(p, pg1)}${isG(pg1) ? grpHtml(pg1) : `<div class="plate" data-k="${pgl.indexOf(pg1)}"><img src="${pageSrc(esc(pg1))}" alt="${esc(p.title)}, page ${pgl.indexOf(pg1) + 1}"></div>`}</div>` : ''}
     ${p.top ? `<div class="inside top">${p.top.credit ? `<p class="tcred">${esc(p.top.credit)}</p>` : ''}<div class="ins">${p.top.items.map(x => `<figure><img src="${esc(x)}" alt="${esc(p.title)}"></figure>`).join('')}</div></div>` : ''}
     ${leadHtml(p)}
-    ${flowHtml(p)}
-    ${p.noDuo ? '' : p.shots ? shotsHtml(p) : p.logos ? logosHtml(p) : p.cover || pg[0] ? `<div class="grid duo">
-      <div class="a">${p.cover ? `<div class="ph"><img src="${esc(p.cover)}" alt="" style="object-position:${esc(p.focus || '50% 50%')}"></div>` : ''}</div>
+    ${pg1 ? '' : flowHtml(p)}
+    ${p.noDuo ? '' : p.shots ? shotsHtml(p) : p.logos ? logosHtml(p) : (p.cover && !solo) || dPg ? `<div class="grid duo${solo ? ' solo' : ''}">
+      <div class="a">${p.cover && !solo ? `<div class="ph"><img src="${esc(p.cover)}" alt="" style="object-position:${esc(p.focus || '50% 50%')}"></div>` : ''}</div>
       <div class="b">${dPg ? `<div class="ph plate" data-k="0"><img src="${pageSrc(esc(dPg))}" alt="${esc(p.title)}, page 1"></div>` : ''}</div>
-    </div>` : `<div class="soon"><div><b>${T('Images coming soon')}</b></div></div>`}
+    </div>` : solo ? '' : `<div class="soon"><div><b>${T('Images coming soon')}</b></div></div>`}
     ${moodHtml(p, mk)}
-    <div class="plates">${prun(rest.map((g, k) => secs(p, g, k === 0 ? dPg : null) + (g.startsWith('row:') ? `<div class="prow">${g.slice(4).split('|').map(x => x.startsWith('sk:') ? pgSkHtml(x.slice(3)) : protoHtml(x.slice(6))).join('')}</div>` : g.startsWith('sk:') ? pgSkHtml(g.slice(3)) : g.startsWith('proto:') ? protoHtml(g.slice(6), (p.sections || []).find(x => x.before === g && x.side)) : g === 'docs' ? `</div>${docsHtml(p, dk)}<div class="plates">` : `<div class="plate" data-k="${pgl.indexOf(g)}"><img src="${pageSrc(esc(g))}" alt="${esc(p.title)}, page ${pgl.indexOf(g) + 1}" loading="lazy"><span>${pgl.indexOf(g) + 1} / ${pgl.length}</span></div>`)))}</div>
+    <div class="plates">${prun(rest.map((g, k) => secs(p, g, k === 0 ? dPg : null) + (g.startsWith('row:') ? `<div class="prow">${g.slice(4).split('|').map(x => x.startsWith('sk:') ? pgSkHtml(x.slice(3)) : protoHtml(x.slice(6))).join('')}</div>` : g.startsWith('sk:') ? pgSkHtml(g.slice(3)) : g.startsWith('proto:') ? protoHtml(g.slice(6), (p.sections || []).find(x => x.before === g && x.side)) : g === 'docs' ? `</div>${docsHtml(p, dk)}<div class="plates">` : isG(g) ? grpHtml(g, 1) : `<div class="plate" data-k="${pgl.indexOf(g)}"><img src="${pageSrc(esc(g))}" alt="${esc(p.title)}, page ${pgl.indexOf(g) + 1}" loading="lazy"><span>${pgl.indexOf(g) + 1} / ${pgl.length}</span></div>`)))}</div>
     ${(p.press || []).length ? `<div class="press" id="press"><div class="ph-h"><p class="lbl">${T('Press')}</p><span class="arw"><button type="button" data-d="-1" aria-label="Previous">←</button><button type="button" data-d="1" aria-label="Next">→</button></span></div><div class="trk">${p.press.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${x.shot ? `<div class="im"><img src="${esc(x.shot)}" alt="${esc(x.name)}: ${esc(x.title)}" loading="lazy"></div>` : `<div class="im tx"><q>${esc(x.title)}</q><small>${esc(x.host || new URL(x.url).hostname.replace(/^www\./, ''))}</small></div>`}<span>${esc(x.date || '')}</span><b>${esc(x.name)}</b>${x.shot ? `<p>${esc(x.title)}</p>` : ''}</a>`).join('')}</div></div>` : ''}
     ${methodHtml(p)}
     ${pg.includes('docs') ? '' : docsHtml(p, dk)}
@@ -1364,7 +1405,7 @@ function project(i) {
 function spreadBrief(p) {
   const L = ['The gap', 'The solution', 'Added value'], txt = (p.brief || []).slice(1).map((t, k) => t ? { t, l: L[k], n: k + 2 } : null).filter(Boolean);
   if (!txt.length) return;
-  const v = $('v-project'), skip = e => e.matches('.ph-top, .next, .press, script');
+  const v = $('v-project'), skip = e => e.matches('.ph-top, .phero, .vid.first, .next, .press, script');
   const pick = '.plate, .ins, .prow, .proto, .pgsk, .ph, figure';
   let an = [];
   [...v.children].forEach(e => {

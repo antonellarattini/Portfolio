@@ -22,11 +22,12 @@ window.PORTFOLIO_IT = {
 
   projects: {
     "the-daily-crash": {
-        brief: ["Volvo Studio Milano, lo spazio milanese di Volvo Cars per bistrot ed eventi dal vivo, ha chiesto “The Daily Crash”: una collezione upcycled e una performance dal vivo per la MFW 2026, reinterpretando lo statement del brand, i Crash Test.", "Airbag, cinture di sicurezza e tappetini nascono per proteggere, ma a fine produzione diventano scarto.", "Quindici studenti, con VerySeri Studio, li hanno trasformati in cinque look, ognuno con la sua performance. Io ho progettato la performance e due dei look.", "Volvo porta la circolarità in passerella, il pubblico vive una performance in cinque stazioni. Uscito su Vogue, Elle Decor ed Esquire."],
+        brief: ["“The Daily Crash”: una collezione upcycled e una performance dal vivo per la MFW 2026, che reinterpreta lo statement del brand, i Crash Test.", "Airbag, cinture di sicurezza e tappetini nascono per proteggere, ma a fine produzione diventano scarto.", "Quindici studenti, con VerySeri Studio, li hanno trasformati in cinque look, ognuno con la sua performance. Io ho progettato la performance e due dei look.", "Volvo porta la circolarità in passerella, il pubblico vive una performance in cinque stazioni. Uscito su Vogue, Elle Decor ed Esquire."],
         poem: "“Crashiamo” attraverso le rotture nei nostri piani, le pressioni e i momenti di instabilità che attraversiamo ogni giorno, reinventando sempre il modo in cui ci rimettiamo insieme.",
-        mine: "Ho contribuito progettando la performance e due dei cinque look, Look #1 · Crash e Look #2 · Etereo, e supportando la produzione fino allo show.",
+        client: "Volvo Studio Milano, lo spazio milanese di Volvo Cars per bistrot ed eventi dal vivo",
+      mine: "Ho contribuito progettando la performance e due dei cinque look, supportando la produzione fino allo show.",
       kind: "Concorso",
-      type: "Capsule collection upcycled per la MFW 2026",
+      type: "Capsule collection upcycled per la Milano Fashion Week 2026",
       context: "Politecnico di Milano × Collettivo AAA · Milano Fashion Week 2026",
       team: "15 studenti",
       cv: "Volvo Studio Milano × Collettivo AAA × VerySeri. Capsule collection upcycled e performance dal vivo per la MFW 2026: una dei 15 studenti, performance e due dei cinque look",
@@ -111,9 +112,10 @@ window.PORTFOLIO_IT = {
     },
 
     "a-city-that-listens": {
-        brief: ["Ventana by Megapixel, schermi e superfici digitali per gli spazi pubblici, ci ha chiesto di ripensare le sue superfici: trasformare una superficie digitale da strumento di consultazione passiva a spazio di attività.", "Nei luoghi di attesa le persone non si parlano e gli schermi servono solo a consultare informazioni.", "Una conversation pit di schermi: fino a cinque persone aggiungono una parola e l’AI le intreccia in una storia. L’app ascolto la porta avanti.", "Chi aspetta crea qualcosa con degli sconosciuti, Ventana guadagna una community. Team finalista, raccontato su Sky Arte."],
+        brief: ["“Rethinking surfaces”: trasformare una superficie digitale da strumento di consultazione passiva a spazio di attività.", "Nei luoghi di attesa le persone non si parlano e gli schermi servono solo a consultare informazioni.", "Una conversation pit di schermi: fino a cinque persone aggiungono una parola e l’AI le intreccia in una storia. L’app ascolto la porta avanti.", "Chi aspetta crea qualcosa con degli sconosciuti, Ventana guadagna una community. Team finalista, raccontato su Sky Arte."],
         poem: "Nei luoghi di attesa le persone non si parlano, e gli schermi servono solo a consultare informazioni. Abbiamo immaginato una città che riflette ogni voce, ogni storia e ogni quartiere.",
-        mine: "In un team di cinque ho lavorato a ricerca, concept, sketch, storytelling e presentazione.",
+        client: "Ventana by Megapixel, schermi e superfici digitali per gli spazi pubblici",
+      mine: "Ricerca, concept, sketch, storytelling e presentazione, in un team di cinque.",
       top: { credit: "Courtesy of Sky Arte, dalla serie “Viaggi Di.Segno”" },
       kind: "Concorso",
       type: "Installazione immersiva",
@@ -187,9 +189,10 @@ window.PORTFOLIO_IT = {
     },
 
     "luno": {
-        brief: ["Alice Ceramica, produttore italiano di sanitari in ceramica e partner del laboratorio di tesi: progettare una collezione in ceramica.", "La cura dell’ospitalità si ferma alla toilette: da 130 risposte emergono la mancanza di superfici d’appoggio e di continuità con la sala.", "Una collezione dall’aspetto umano con spazi d’appoggio. Il mio specchio Luno ha luce dimmerabile e ricarica USB-C.", "Per gli ospiti un momento di cura di sé, per Alice Ceramica la ceramica entra nell’ospitalità. Lo specchio è arrivato al prototipo."],
+        brief: ["Progettare una collezione in ceramica.", "La cura dell’ospitalità si ferma alla toilette: da 130 risposte emergono la mancanza di superfici d’appoggio e di continuità con la sala.", "Una collezione dall’aspetto umano con spazi d’appoggio. Il mio specchio Luno ha luce dimmerabile e ricarica USB-C.", "Per gli ospiti un momento di cura di sé, per Alice Ceramica la ceramica entra nell’ospitalità. Lo specchio è arrivato al prototipo."],
         poem: "“Ceramica che accoglie”: sentirsi a proprio agio e accolti nei bagni pubblici.",
-        mine: "Collezione, in coppia: ricerca, concept, sketch, prototipazione. Specchio Luno, da sola: concept, modellazione 3D, disegni tecnici e prototipazione.",
+        client: "Alice Ceramica, produttore italiano di sanitari in ceramica",
+      mine: "Collezione, in coppia: ricerca, concept, sketch, prototipazione. Specchio Luno, da sola: concept, modellazione 3D, disegni tecnici, prototipazione.",
       kind: "Progetto di tesi",
       type: "Collezione in ceramica, sanitari e specchio",
       context: "Politecnico di Milano, Laboratorio di Sintesi Finale / Executive Product Development",
@@ -238,9 +241,10 @@ window.PORTFOLIO_IT = {
     },
 
     "cisitalia-era": {
-        brief: ["Cisitalia, storico marchio automobilistico torinese, per collezionisti UHNW: progettare un restomod one-off della Cisitalia 202 Coupé che ne celebri l’eredità iconica.", "Quasi metà degli UHNW preferisce spendere in esperienze che in oggetti di lusso: un’auto da sola non basta più.", "Un restomod fedele alle linee della 202, venduto insieme a pacchetti di viaggio confortevoli attraverso l’Italia.", "Cisitalia rende contemporanea la sua eredità, il cliente compra un viaggio oltre a un’auto."],
+        brief: ["Un restomod one-off della Cisitalia 202 Coupé che ne celebra l’eredità iconica, per collezionisti UHNW.", "Quasi metà degli UHNW preferisce spendere in esperienze che in oggetti di lusso: un’auto da sola non basta più.", "Un restomod fedele alle linee della 202, venduto insieme a pacchetti di viaggio confortevoli attraverso l’Italia.", "Cisitalia rende contemporanea la sua eredità, il cliente compra un viaggio oltre a un’auto."],
         poem: "Esposta al MoMA nel 1951, la 202 fu definita “una scultura in movimento”. Era, la dea greca della regalità, le dà il nome: uno sguardo alla storia gloriosa del marchio e uno verso una nuova era, evocando lo spirito del Grand Tour e della Dolce Vita italiana.",
-        mine: "Ho lavorato a ricerca, concept e storytelling, ho disegnato gli sketch in Procreate, ho dipinto il modello e ho curato sound design e montaggio video.",
+        client: "Cisitalia, storico marchio automobilistico torinese",
+      mine: "Ricerca, concept, storytelling, sketch in Procreate, pittura del modello, sound design e montaggio video.",
       video: { credit: "Il mio ruolo: sound design, montaggio video." },
       kind: "Progetto curricolare",
       type: "Concept di restomod one-off",
@@ -357,8 +361,7 @@ window.PORTFOLIO_IT = {
       cv: "Graphic design freelance con Federico Carotta: loghi per Raffaello Arreda, Officina27, Pro Loco Barco Oltrebrenta",
       roles: ["Redesign del brand", "Logo design"],
       intro: "Un redesign del brand originale che rende onore alla legacy del nome che padre e figlio si sono costruiti.",
-      text: ["Una sola linea segue il profilo della pialla e, alla fine, sale il ricciolo del truciolo: il redesign mette il mestiere al centro del brand."],
-      docs: { label: "Il brand in uso", title: "La nuova identità online" }
+      text: ["Una sola linea segue il profilo della pialla e, alla fine, sale il ricciolo del truciolo: il redesign mette il mestiere al centro del brand."]
     },
     "lumen": {
         brief: ["Un progetto individuale: il logo di Lumen Ensemble, il gruppo vocale in cui canto.", "Serviva un segno che unisse il nome, la luce, e la musica.", "Un logo che nasce da un’onda, insieme sonora e luminosa, con un lettering costruito a mano."],
@@ -457,7 +460,7 @@ window.UI_IT = {
   "Email": "Email", "Phone": "Telefono", "Let’s talk": "Parliamone", "Get in touch": "Scrivimi", "Portrait of": "Ritratto di",
   "Category": "Categoria", "Type": "Tipologia", "Partner": "Partner", "Context": "Contesto", "Faculty": "Docenti", "Team": "Team", "Role": "Ruolo", "Year": "Anno",
   "Process": "Processo", "How did it unfold?": "Come si è sviluppato?", "to": "→",
-  "See all projects": "Vedi tutti i progetti", "Gallery": "Galleria", "Press": "Rassegna stampa", "Jump to": "Vai a", "Watch on YouTube": "Guarda su YouTube", "Installation": "Installazione", "Tap through the screens: it works like the real app.": "Tocca le schermate: funziona come l’app vera.", "Next project": "Progetto successivo", "The gap": "Il problema", "The solution": "La soluzione", "Added value": "Il valore aggiunto", "My contribution": "Il mio contributo", "Back to gallery": "Torna alla galleria",
+  "See all projects": "Vedi tutti i progetti", "Gallery": "Galleria", "Press": "Rassegna stampa", "Jump to": "Vai a", "Watch on YouTube": "Guarda su YouTube", "Installation": "Installazione", "Tap through the screens: it works like the real app.": "Tocca le schermate: funziona come l’app vera.", "Next project": "Progetto successivo", "The gap": "Il problema", "The solution": "La soluzione", "Added value": "Il valore aggiunto", "My contribution": "Il mio contributo", "Client": "Cliente", "Back to gallery": "Torna alla galleria",
   "Back to projects": "Torna ai progetti", "Logo gallery": "Logo gallery", "Logos I designed": "Loghi che ho disegnato", "Open the project": "Apri il progetto", "Excerpt to come": "Estratto in arrivo",
   "Inside the looks": "Dentro i look", "Behind the scenes": "Dietro le quinte",
   "Enlarged page": "Pagina ingrandita", "Close": "Chiudi", "Previous": "Precedente", "Next": "Successivo", "page": "pagina"
