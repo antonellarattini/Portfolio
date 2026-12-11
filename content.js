@@ -748,46 +748,32 @@ window.PORTFOLIO = {
 
   // LOGO GALLERY: griglia in fondo alla galleria, loghi bianchi su nero.
   // project: id di un progetto = il logo si apre come pagina di progetto
-  // MEMO: la sezione fra Gallery e About me. Ogni box apre un articolo intero (#memo/slug).
-  // Ogni articolo: slug (indirizzo), author, title, meta (libro, editore, anno), themes (le parole chiave: in fondo compaiono i progetti collegati),
-  // lead (la frase sul box), body: paragrafi (testo) e citazioni brevi { q: "testo", by: "autore, opera" }.
-  // Per un tuo audio aggiungi audio: "audio/nome.mp3" all'articolo.
+  // MEMO: la sezione fra Gallery e About me. Ogni box apre una pagina (#memo/slug).
+  // Ogni voce: slug (indirizzo), author, title (il titolo del libro), meta, themes (le parole chiave: in fondo compaiono i progetti collegati),
+  // body: le tue citazioni { q: "testo", by: "autore, opera" }; sul box compare la prima. Puoi aggiungere anche paragrafi di testo (stringhe).
+  // Per un tuo audio aggiungi audio: "audio/nome.mp3" alla voce.
   memo: {
     articles: [
       {
         slug: "calvino-lezioni-americane", author: "Italo Calvino", title: "Lezioni americane",
-        meta: "Lezioni americane. Sei proposte per il prossimo millennio · Garzanti, 1988", themes: ["molteplicità"],
-        lead: "Six memos for the next millennium, and the one on multiplicity: the novel as an encyclopaedia, a way of holding the world together without simplifying it.",
+        meta: "Garzanti, 1988", themes: ["molteplicità"],
         body: [
-          "In 1985 Italo Calvino was preparing the Charles Eliot Norton Lectures he was due to give at Harvard. He planned six talks, each devoted to a value he wanted to hand on to the next millennium: Lightness, Quickness, Exactitude, Visibility, Multiplicity and Consistency. He died in September 1985, before leaving for America, and the sixth was never written. The five finished texts were published in 1988 as Lezioni americane, in English Six Memos for the Next Millennium.",
-          "Multiplicity starts from the great novels of the twentieth century that try to contain everything: Gadda, who sees every event as a knot of causes, Musil, Proust. For Calvino the contemporary novel is an encyclopaedia, a method of knowledge, a network of connections between the events, the people and the things of the world. Not a closed totality, but an open one, always ready to be continued.",
-          "He also looks at books built on a combinatorial rule, like Georges Perec’s Life: A User’s Manual, a Paris building described room by room, object by object. The list, the catalogue and the inventory are not a failure of form: they are a form of their own.",
-          { q: "Ogni vita è un’enciclopedia, una biblioteca, un inventario d’oggetti, un campionario di stili, dove tutto può essere continuamente rimescolato e riordinato in tutti i modi possibili.", by: "Italo Calvino, Molteplicità" },
-          "The lecture closes on the question of who each of us is: a combination of experiences, information, readings and imaginings. It is close to the way a project works. An object is never a single answer, but one possible arrangement among many, which can be reshuffled and put in order again."
+          { q: "Ogni vita è un’enciclopedia, una biblioteca, un inventario d’oggetti, un campionario di stili, dove tutto può essere continuamente rimescolato e riordinato in tutti i modi possibili.", by: "Italo Calvino, Lezioni americane" }
         ]
       },
       {
         slug: "eco-vertigine-della-lista", author: "Umberto Eco", title: "La vertigine della lista",
         meta: "Bompiani, 2009", themes: ["molteplicità"],
-        lead: "Why do we make lists? Umberto Eco follows them from Homer to modern art, and finds in them a way of speaking about what cannot be counted.",
         body: [
-          "In 2009 the Louvre invited Umberto Eco to devote a series of events to a theme of his choice. He chose the list. From that work came La vertigine della lista, in English The Infinity of Lists: half essay and half anthology, with texts and images from antiquity to the present day.",
-          "Eco starts from the Iliad. On one side there is the shield of Achilles, a closed form, complete and finished. On the other there is the catalogue of ships, a long enumeration that Homer turns to when he admits he cannot say everything. Between these two poles lie two ways of knowing: form, which holds a finished world, and the list, which tries to name a world that overflows.",
-          "He then separates practical lists, like a shopping list or a library catalogue, which are finite and useful, from poetic lists, which stay open and suggest an “etcetera”. The poetic list does not close: it multiplies, and the reader feels the vertigo of everything that is left out.",
           { q: "La lista può essere presente anche in opere non verbali: anche opere figurative o persino musicali possono essere tali da suggerire una continuazione del quadro o del brano.", by: "Umberto Eco, La vertigine della lista" },
-          "Lists, for Eco, also exist in things: the treasures of medieval churches, the cabinets of curiosities, the collections of the great museums. Gathering objects is another way of telling the world without ever finishing it.",
           { q: "Una collezione, un tesoro, un museo possono essere considerati una specie di lista materiale che ha la possibilità di incrementarsi indefinitamente.", by: "Umberto Eco, La vertigine della lista" }
         ]
       },
       {
-        slug: "mendini-alchimia", author: "Alessandro Mendini", title: "The gentle project",
+        slug: "mendini-alchimia", author: "Alessandro Mendini", title: "Alchimia",
         meta: "Studio Alchimia, Milan", themes: ["intimità", "sacralità"],
-        lead: "With Studio Alchimia, Alessandro Mendini imagined a design that does not impose itself, made of love, magic and memory.",
         body: [
-          "Studio Alchimia was founded in Milan in 1976 by Alessandro Guerriero and soon became one of the centres of Italian radical design, with Alessandro Mendini as one of its main voices. Against the cold functionalism of the industrial object, Alchimia proposed unique pieces, decoration, irony and quotations from the history of art.",
-          "In 1978 Mendini took an antique-style armchair, covered it with brushstrokes borrowed from the pointillism of Paul Signac and called it the Proust Armchair. It is a manifesto: an object that is not invented from nothing, but redesigned and covered with memory and emotion.",
           { q: "Per Alchimia il progetto è delicato, non si impone, ma affianca e accompagna dolcemente l’andamento della vita e della morte delle persone cui quel progetto piace.", by: "Alessandro Mendini" },
-          "For Mendini the value of an object does not lie only in its function or its material, but in the relationship it builds with the person who chooses it. Design becomes a ritual and an affection, something that accompanies everyday life instead of correcting it.",
           { q: "La “bellezza” dell’oggetto consiste nell’amore e nella magia con cui esso viene proposto, nell’anima che esso contiene.", by: "Alessandro Mendini" }
         ]
       }

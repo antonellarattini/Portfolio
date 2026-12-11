@@ -11,40 +11,7 @@
 window.PORTFOLIO_IT = {
   role: "Product & Service Designer",
   memo: {
-    articles: [
-      {
-        lead: "Sei proposte per il prossimo millennio, e quella sulla molteplicità: il romanzo come enciclopedia, un modo per tenere insieme il mondo senza semplificarlo.",
-        body: [
-          "Nel 1985 Italo Calvino stava preparando le Charles Eliot Norton Lectures che avrebbe dovuto tenere a Harvard. Aveva pensato sei conferenze, ognuna dedicata a un valore da consegnare al prossimo millennio: Leggerezza, Rapidità, Esattezza, Visibilità, Molteplicità e Coerenza. Morì nel settembre del 1985, prima di partire per l’America, e la sesta non fu mai scritta. I cinque testi completi uscirono nel 1988 con il titolo Lezioni americane.",
-          "Molteplicità parte dai grandi romanzi del Novecento che cercano di contenere tutto: Gadda, che vede ogni fatto come un groviglio di cause, Musil, Proust. Per Calvino il romanzo contemporaneo è un’enciclopedia, un metodo di conoscenza, una rete di connessioni tra i fatti, le persone e le cose del mondo. Non una totalità chiusa, ma aperta, sempre pronta a continuare.",
-          "Guarda anche ai libri costruiti su una regola combinatoria, come La vita istruzioni per l’uso di Georges Perec, un palazzo di Parigi descritto stanza per stanza, oggetto per oggetto. L’elenco, il catalogo e l’inventario non sono un fallimento della forma: sono una forma a sé.",
-          { q: "Ogni vita è un’enciclopedia, una biblioteca, un inventario d’oggetti, un campionario di stili, dove tutto può essere continuamente rimescolato e riordinato in tutti i modi possibili.", by: "Italo Calvino, Molteplicità" },
-          "La lezione si chiude sulla domanda di chi sia ognuno di noi: una combinatoria di esperienze, di informazioni, di letture, di immaginazioni. È vicina al modo in cui funziona un progetto. Un oggetto non è mai una risposta sola, ma una delle combinazioni possibili, che si può rimescolare e riordinare ancora."
-        ]
-      },
-      {
-        lead: "Perché facciamo liste? Umberto Eco le segue da Omero all’arte moderna, e ci trova un modo per parlare di ciò che non si può contare.",
-        body: [
-          "Nel 2009 il Louvre invitò Umberto Eco a dedicare una serie di incontri a un tema di sua scelta. Lui scelse la lista. Da quel lavoro nacque La vertigine della lista: metà saggio e metà antologia, con testi e immagini dall’antichità a oggi.",
-          "Eco parte dall’Iliade. Da una parte c’è lo scudo di Achille, una forma chiusa, compiuta e finita. Dall’altra c’è il catalogo delle navi, una lunga enumerazione a cui Omero ricorre quando ammette di non poter dire tutto. Tra questi due poli ci sono due modi di conoscere: la forma, che contiene un mondo finito, e la lista, che prova a nominare un mondo che trabocca.",
-          "Poi distingue le liste pratiche, come la lista della spesa o il catalogo di una biblioteca, che sono finite e utili, dalle liste poetiche, che restano aperte e suggeriscono un “eccetera”. La lista poetica non si chiude: si moltiplica, e chi legge sente la vertigine di tutto quello che resta fuori.",
-          { q: "La lista può essere presente anche in opere non verbali: anche opere figurative o persino musicali possono essere tali da suggerire una continuazione del quadro o del brano.", by: "Umberto Eco, La vertigine della lista" },
-          "Per Eco le liste esistono anche nelle cose: i tesori delle chiese medievali, le camere delle meraviglie, le collezioni dei grandi musei. Raccogliere oggetti è un altro modo di raccontare il mondo senza finirlo mai.",
-          { q: "Una collezione, un tesoro, un museo possono essere considerati una specie di lista materiale che ha la possibilità di incrementarsi indefinitamente.", by: "Umberto Eco, La vertigine della lista" }
-        ]
-      },
-      {
-        title: "Il progetto delicato", meta: "Studio Alchimia, Milano",
-        lead: "Con lo Studio Alchimia, Alessandro Mendini ha immaginato un design che non si impone, fatto di amore, magia e memoria.",
-        body: [
-          "Lo Studio Alchimia nacque a Milano nel 1976 per iniziativa di Alessandro Guerriero e divenne presto uno dei centri del design radicale italiano, con Alessandro Mendini tra le sue voci principali. Al funzionalismo freddo dell’oggetto industriale, Alchimia opponeva pezzi unici, decorazione, ironia e citazioni dalla storia dell’arte.",
-          "Nel 1978 Mendini prese una poltrona in stile antico, la ricoprì di pennellate prese in prestito dal puntinismo di Paul Signac e la chiamò Poltrona di Proust. È un manifesto: un oggetto che non nasce dal nulla, ma viene riprogettato e ricoperto di memoria ed emozione.",
-          { q: "Per Alchimia il progetto è delicato, non si impone, ma affianca e accompagna dolcemente l’andamento della vita e della morte delle persone cui quel progetto piace.", by: "Alessandro Mendini" },
-          "Per Mendini il valore di un oggetto non sta solo nella funzione o nel materiale, ma nel rapporto che costruisce con la persona che lo sceglie. Il design diventa un rito e un affetto, qualcosa che accompagna la vita di tutti i giorni invece di correggerla.",
-          { q: "La “bellezza” dell’oggetto consiste nell’amore e nella magia con cui esso viene proposto, nell’anima che esso contiene.", by: "Alessandro Mendini" }
-        ]
-      }
-    ]
+    articles: [{}, {}, { meta: "Studio Alchimia, Milano" }]
   },
   cvLead: "Lavoro all’incrocio tra design, management, arte e musica. Mi piace esplorare modi e metodi sempre diversi per raccontare le idee ai clienti, usando linguaggi diversi per suscitare emozioni.",
   cvBio: "", // vuoto: in About me solo il testo del portfolio PDF (cvLead)
