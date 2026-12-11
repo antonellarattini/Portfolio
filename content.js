@@ -315,11 +315,12 @@ window.PORTFOLIO = {
         "We imagined a city that listens: the installation turns waiting time in public spaces such as gates and halls into a moment of shared creation, with AI supporting moments of dialogue."
       ],
       cover: "img/covers/actl.jpg", focus: "50% 50%",
+      hero: "img/sky/actl-sky-01.jpg", // dopo lo schizzo rupestre e i dettagli: la parete "Every story matters" (foto Sky Arte)
       flowBg: "img/covers/actl-rupestre-txt.jpg", // sfondo della striscia "Process" (le pitture rupestri)
       photo: "img/film/actl-sky.jpg", // anteprima in home e in Gallery: la parete "Every story matters" (foto Sky Arte)
       words: ["molteplicità", "intimità", "rituale", "tempo", "ancestrale", "dialogo", "spazio", "evoluzione"],
       journey: { question: "How does a city listen?", from: "Stone", to: "Living surfaces" },
-      top: { credit: "Courtesy of Sky Arte, from the series “Viaggi Di.Segno”", items: ["img/sky/actl-sky-02.jpg", "img/sky/actl-sky-01.jpg", "img/sky/actl-sky-04.jpg", "img/sky/actl-sky-07.jpg"] }, // in cima: quattro foto dell'installazione
+      top: { credit: "Courtesy of Sky Arte, from the series “Viaggi Di.Segno”", items: ["img/sky/actl-sky-02.jpg", "img/sky/actl-sky-08.jpg", "img/sky/actl-sky-04.jpg", "img/sky/actl-sky-07.jpg"] }, // in cima: quattro foto dell'installazione
       noDuo: true, firstPage: true, // "Rethinking rituals" come prima informazione, prima delle foto Sky Arte
       // niente copertina + tavola in alto: solo pitture rupestri, testi, frame, storyboard, prototipo e Sky Arte
       sections: [

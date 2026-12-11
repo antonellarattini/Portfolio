@@ -1373,8 +1373,10 @@ function project(i) {
   const grpHtml = (g, lazy) => { const s = gImgs(g); return `<div class="pgrp n${s.length}">${s.map(x => { const a = gAr(x); return `<figure class="plate" data-k="${pgl.indexOf(x)}" style="flex:${a} 1 0;${s.length === 1 ? `max-width:calc(${a} * 86vh)` : ''}"><img src="${esc(x)}" alt="${esc(p.title)}"${lazy ? ' loading="lazy"' : ''}></figure>`; }).join('')}</div>`; };
   const solo = p.cover && p.cover === heroSrc(p);   // la copertina è già in apertura: accanto resta solo la prima tavola
   const vTop = p.video && (p.video.poster || p.photo || p.cover) === heroSrc(p);   // se l'anteprima del video è la copertina, in apertura c'è il video
+  const heroTop = vTop ? videoHtml(p).replace('class="grid vid"', 'class="grid vid first"') : heroHtml(p);
+  const skTop = !!(pskHtml(p) || flowHtml(p));   // c'è uno schizzo animato: è la primissima immagine, poi titolo e dettagli, poi la foto (o il video)
   $('v-project').innerHTML = `
-    ${vTop ? videoHtml(p).replace('class="grid vid"', 'class="grid vid first"') : heroHtml(p)}
+    ${skTop ? `${pskHtml(p).replace('grid psk', 'grid psk first')}${flowHtml(p)}` : heroTop}
     <div class="grid ph-top">
       <a class="back" href="#" aria-label="${T('Back to gallery')}">←</a>
       <span class="num">${n2(i)}</span>
@@ -1382,13 +1384,11 @@ function project(i) {
       <div class="facts"><table>${facts}${(p.software || []).length ? `<tr><td>${T('Software')}</td><td><div class="pso">${p.software.map(n => `<img src="img/software/${esc(n)}.png" alt="${esc(n.replace(/-/g, ' '))}" title="${esc(n.replace(/-/g, ' '))}">`).join('')}</div></td></tr>` : ''}</table>${p.note ? `<p class="mute pnote">${esc(p.note)}</p>` : ''}</div>
       <div class="about-p">${p.brief ? `${p.poem ? `<p class="poe">${esc(p.poem)}</p>` : ''}<dl class="brf"><div><dt>${esc(T('Brief'))}</dt><dd>${esc(p.brief[0])}</dd></div></dl>` : (p.text || []).map(t => `<p>${esc(t)}</p>`).join('')}</div>
     </div>
-    ${pskHtml(p)}
+    ${skTop ? heroTop : ''}
     ${vTop ? '' : videoHtml(p)}
-    ${pg1 ? flowHtml(p) : ''}
     ${pg1 ? `<div class="plates first">${secs(p, pg1)}${isG(pg1) ? grpHtml(pg1) : `<div class="plate" data-k="${pgl.indexOf(pg1)}"><img src="${pageSrc(esc(pg1))}" alt="${esc(p.title)}, page ${pgl.indexOf(pg1) + 1}"></div>`}</div>` : ''}
     ${p.top ? `<div class="inside top">${p.top.credit ? `<p class="tcred">${esc(p.top.credit)}</p>` : ''}<div class="ins">${p.top.items.map(x => `<figure><img src="${esc(x)}" alt="${esc(p.title)}"></figure>`).join('')}</div></div>` : ''}
     ${leadHtml(p)}
-    ${pg1 ? '' : flowHtml(p)}
     ${p.noDuo ? '' : p.shots ? shotsHtml(p) : p.logos ? logosHtml(p) : (p.cover && !solo) || dPg ? `<div class="grid duo${solo ? ' solo' : ''}">
       <div class="a">${p.cover && !solo ? `<div class="ph"><img src="${esc(p.cover)}" alt="" style="object-position:${esc(p.focus || '50% 50%')}"></div>` : ''}</div>
       <div class="b">${dPg ? `<div class="ph plate" data-k="0"><img src="${pageSrc(esc(dPg))}" alt="${esc(p.title)}, page 1"></div>` : ''}</div>
