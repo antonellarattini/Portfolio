@@ -439,7 +439,7 @@ window.UI_IT = {
   "Featured on": "Pubblicato su", "View project": "Vedi il progetto",
   "Design<br>philosophy": "Filosofia<br>progettuale", "Coming soon: how I think and work, told through sketches.": "In arrivo: come penso e lavoro, raccontato con gli schizzi.",
   "Experience": "Esperienze", "Projects & Awards": "Progetti e premi", "Education": "Formazione", "Skills": "Competenze", "Languages": "Lingue", "Software": "Software",
-  "Email": "Email", "Phone": "Telefono", "Scrivimi": "Scrivimi", "Get in touch": "Scrivimi", "Portrait of": "Ritratto di",
+  "Email": "Email", "Phone": "Telefono", "Let’s talk": "Scrivimi", "Get in touch": "Scrivimi", "Portrait of": "Ritratto di",
   "Category": "Categoria", "Type": "Tipologia", "Partner": "Partner", "Context": "Contesto", "Faculty": "Docenti", "Team": "Team", "Role": "Ruolo", "Year": "Anno",
   "Process": "Processo", "How did it unfold?": "Come si è sviluppato?", "to": "→",
   "See all projects": "Vedi tutti i progetti", "Gallery": "Galleria", "Press": "Rassegna stampa", "Jump to": "Vai a", "Watch on YouTube": "Guarda su YouTube", "Installation": "Installazione", "Tap through the screens: it works like the real app.": "Tocca le schermate: funziona come l’app vera.", "Next project": "Progetto successivo", "The gap": "Il problema", "The solution": "La soluzione", "Added value": "Il valore aggiunto", "My contribution": "Il mio contributo", "Client": "Cliente", "Back to gallery": "Torna alla galleria",
