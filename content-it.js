@@ -22,7 +22,7 @@ window.PORTFOLIO_IT = {
 
   projects: {
     "the-daily-crash": {
-        brief: ["“The Daily Crash”: una collezione upcycled e una performance dal vivo per la MFW 2026, che reinterpreta lo statement del brand, i Crash Test.", "Airbag, cinture di sicurezza e tappetini nascono per proteggere, ma a fine produzione diventano scarto.", "Quindici studenti, con VerySeri Studio, li hanno trasformati in cinque look, ognuno con la sua performance. Io ho progettato la performance e due dei look.", "Volvo porta la circolarità in passerella, il pubblico vive una performance in cinque stazioni. Uscito su Vogue, Elle Decor ed Esquire."],
+        brief: ["“The Daily Crash”: collezione upcycled e performance dal vivo per la MFW 2026, che reinterpreta lo statement del brand, i Crash Test."],
         poem: "“Crashiamo” attraverso le rotture nei nostri piani, le pressioni e i momenti di instabilità che attraversiamo ogni giorno, reinventando sempre il modo in cui ci rimettiamo insieme.",
         client: "Volvo Studio Milano, lo spazio milanese di Volvo Cars per bistrot ed eventi dal vivo",
       mine: "Ho contribuito progettando la performance e due dei cinque look, supportando la produzione fino allo show.",
@@ -36,30 +36,17 @@ window.PORTFOLIO_IT = {
         text: "Volvo Studio × Collettivo AAA × VerySeri. Una dei 15 studenti selezionati per realizzare una capsule collection di moda upcycled con partner industriali; art direction e produzione."
       },
       roles: ["Progettazione della performance", "Due dei cinque look", "Supporto alla produzione"],
-      note: "Presentata al Volvo Studio Milano durante la Milano Fashion Week, settembre 2026",
       intro: "Cosa succede se smonti un’auto per riempire le forme vive del corpo? Una capsule collection upcycled e una performance dal vivo nate dagli scarti industriali di Volvo Cars, presentate durante la Milano Fashion Week 2026.",
       text: [
         "The Daily Crash legge il “crash” non come un impatto fisico, ma come le rotture, le pressioni e i momenti di instabilità che attraversiamo ogni giorno, e il modo in cui ci rimettiamo insieme.",
         "Airbag, cinture di sicurezza, tappetini e componenti tecnici recuperati da Volvo Cars sono diventati abiti, volumi e strutture protettive. Al Volvo Studio Milano la collezione ha preso vita in una performance in cinque stazioni, dall’impatto alla sospensione, dall’instabilità alla protezione ritrovata, fino al ritorno alla quotidianità, con performer, luci e suono."
       ],
       coverCredit: "",
-      lead: {
-        label: "Il progetto", title: "Quando un’auto diventa un abito",
-        text: "15 studenti, un’auto smontata, sei mesi di lavoro. The Daily Crash trasforma gli scarti industriali di Volvo in una capsule collection sui piccoli crash della vita di tutti i giorni."
-      },
-      role: {
-        label: "Il mio ruolo", title: "Due look, dal concept alla passerella",
-        text: [
-          "Con un team di 15 studenti del Politecnico di Milano abbiamo ideato insieme tutto il progetto: il racconto, le cinque stazioni e la collezione.",
-          "Abbiamo immaginato un crash in cinque momenti, diventati cinque look ognuno con la sua performance: io ho progettato la performance e due dei look, e ho supportato la produzione fino allo show."
-        ]
-      },
       galleryHead: "Lo show",
       btsCredit: "Courtesy of Volvo Studio",
       bts: [
         {
-          label: "Milano Fashion Week · Settembre 2026", title: "Cinque stazioni, una performance",
-          text: "Durante la Milano Fashion Week la collezione ha preso vita in una performance immersiva: performer, luci e suono in cinque stazioni, dall’impatto alla sospensione, dall’instabilità alla protezione ritrovata.",
+          label: "Milano Fashion Week · Settembre 2026",
           items: [
             { src: "img/shots/dc-look2.jpg" },
             { src: "img/bts/dc-night-names.jpg" },
@@ -72,10 +59,7 @@ window.PORTFOLIO_IT = {
       ],
       galleryLink: { label: "Galleria fotografica completa su Volvo Cars media" },
       method: {
-        head: "Dietro i look",
-        label: "Workshop · Da marzo 2026", title: "Sei mesi al Volvo Studio",
-        text: "Il Volvo Studio Milano è diventato un’aula aperta: lezioni, revisioni e incontri con professionisti del design, della moda e della cultura, guidati da VerySeri Studio. Ecco come hanno preso forma i miei due look, tappa dopo tappa.",
-        items: [{ src: "img/bts/dc-lab-1.jpg" }]
+        head: "Dietro i look"
       },
       press: [
         { date: "13 ott 2026" }, { date: "23 set 2026" }, { date: "29 set 2026" }, { date: "28 set 2026" },
@@ -93,8 +77,7 @@ window.PORTFOLIO_IT = {
           text: "In quindici abbiamo lavorato come un unico studio, guidati da VerySeri e Collettivo AAA, con un brief vero e un cliente vero. Abbiamo messo le mani sugli scarti dell’auto dal primo giorno: un approccio nuovo e sperimentale, che ci ha aiutato in modo molto efficace a capire vincoli e potenzialità dei materiali."
         },
         {
-          label: "Stakeholder", title: "I nostri attori",
-          text: "Volvo Studio Milano ha dato i materiali e lo spazio, Collettivo AAA il brief e il coordinamento, VerySeri Studio la produzione tecnica; quindici studenti del Politecnico di Milano hanno progettato il racconto, le cinque stazioni e i look."
+          label: "Stakeholder", title: "I nostri attori"
         },
         {
           label: "Look #1", title: "Crash",
@@ -105,8 +88,7 @@ window.PORTFOLIO_IT = {
           text: "Il momento in cui arriva la consapevolezza. Un luogo dove viaggiare con la testa tra le nuvole, come un orizzonte sospeso, al riparo dal rumore e dalla paura."
         },
         {
-          label: "Realizzazione", title: "Dal laboratorio alla passerella",
-          text: "Le revisioni con VerySeri Studio hanno trasformato gli sketch in abiti veri. Con tutto il team ho supportato la produzione, fino alla sera dello show."
+          label: "Realizzazione"
         }
       ]
     },

@@ -150,7 +150,7 @@ window.PORTFOLIO = {
   projects: [
     {
       id: "the-daily-crash",
-      brief: ["“The Daily Crash”: an upcycled collection and live performance for MFW 2026, reinterpreting the brand’s statement, Crash Tests.", "Airbags, seat belts and floor mats are made to protect, yet at the end of production they become scrap.", "Fifteen students, with VerySeri Studio, turned them into five looks, each with its own performance. I designed the performance and two of the looks.", "Volvo brings circularity to the runway, the audience lives a five-station performance. Featured in Vogue, Elle Decor and Esquire."],
+      brief: ["“The Daily Crash”: upcycled collection and live performance for MFW 2026, reinterpreting the brand’s statement Crash Tests."],
       poem: "We “crash” through ruptures in our plans, pressures and moments of instability that we go through every day, always reinventing the way we put ourselves back together.",
       client: "Volvo Studio Milano, Volvo Cars’ Milan space for bistrot and live events",
       mine: "I contributed designing the performance and two out of five looks, supporting production up to the show.",
@@ -171,7 +171,6 @@ window.PORTFOLIO = {
       },
       software: ["photoshop", "illustrator", "indesign"], // icone in img/software (nomi come nella lista "software" in alto)
       roles: ["Performance design", "Two of five looks", "Support to production"],
-      note: "Presented at Volvo Studio Milano during Milan Fashion Week, September 2026",
       intro: "What happens when you take a car apart to fill the living shapes of the body? An upcycled capsule collection and live performance made from Volvo Cars’ industrial scraps, presented during Milan Fashion Week 2026.",
       text: [
         "The Daily Crash reads the “crash” not as a physical impact, but as the everyday ruptures, pressures and moments of instability we go through, and the way we put ourselves back together.",
@@ -182,18 +181,9 @@ window.PORTFOLIO = {
       pageCover: "img/bts/dc-night-crash.jpg", // nella pagina la foto intera, non il ritaglio quadrato della home
       featured: "Vogue Italia · Elle Decor · Esquire", // riga piccola sotto la foto nella home
       photo: "img/film/dc.jpg",
-      role: {
-        label: "My role", title: "Two looks, from concept to the runway",
-        text: [
-          "With a team of 15 students from Politecnico di Milano, we conceived the whole project together: the story, the five stations and the collection.",
-          "We imagined a crash through five moments, turned into five looks each with their own performance: I designed the performance and two of the looks, and supported production up to the show."
-        ]
-      },
       lead: { // foto grande subito dopo il titolo, con una breve descrizione
         full: true, // foto a tutta larghezza
-        src: "img/bts/dc-night-car.jpg",
-        label: "The project", title: "When a car becomes a garment",
-        text: "15 students, one car taken apart, six months of work. The Daily Crash turns Volvo’s industrial scraps into a capsule collection about the small crashes of everyday life."
+        src: "img/bts/dc-night-car.jpg"
       },
       shots: [], // niente doppioni: la foto col cappello resta solo come copertina
       galleryHead: "The show",
@@ -201,8 +191,7 @@ window.PORTFOLIO = {
       headBelow: true, // la riga "The show · Courtesy" va sotto al titolo "Five stations, one performance"
       bts: [ // galleria del progetto: masonry: true = griglia a colonne per foto verticali e orizzontali
         {
-          label: "Milan Fashion Week · September 2026", title: "Five stations, one performance", masonry: true,
-          text: "During Milan Fashion Week the collection came to life as an immersive performance: performers, light and sound across five stations, from impact to suspension, from instability to regained protection.",
+          label: "Milan Fashion Week · September 2026", masonry: true,
           items: [
             { src: "img/shots/dc-look2.jpg" },
             { src: "img/bts/dc-night-names.jpg" },
@@ -216,8 +205,6 @@ window.PORTFOLIO = {
       galleryLink: { label: "Full photo gallery on Volvo Cars media", url: "https://www.volvocars.com/it/media/media-kits/59a2dd22d02b4a6994d3b4ce009ddfab/" },
       method: { // dopo la sezione Press: introduzione al metodo, poi le 4 tappe (sections) della linea a onda
         head: "Behind the looks",
-        label: "Workshop · From March 2026", title: "Six months at Volvo Studio",
-        text: "Volvo Studio Milano became an open classroom: lessons, reviews and talks with professionals from design, fashion and culture, guided by VerySeri Studio. This is how my two looks took shape, step by step.",
         items: [] // la foto del workshop sta, più piccola, accanto alla moodboard (tappa 01)
       },
       press: [ // carosello: shot = immagine dell'articolo (facoltativa)
@@ -248,7 +235,6 @@ window.PORTFOLIO = {
         },
         {
           label: "Stakeholders", title: "Our actors",
-          text: "Volvo Studio Milano gave the materials and the venue, Collettivo AAA the brief and the coordination, VerySeri Studio the technical production; fifteen students from Politecnico di Milano designed the story, the five stations and the looks.",
           items: [{ src: "img/proj/dc-actors.jpg" }]
         },
         {
@@ -270,15 +256,11 @@ window.PORTFOLIO = {
             { src: "img/proj/dc-look2-collage1.jpg" },
             { src: "img/proj/dc-look2-collage2.jpg" },
             { src: "img/proj/dc-look2-perf.jpg" },
-            { src: "img/proj/dc-look2-walk.jpg" },
-            { src: "img/process/dc-eth-1.jpg" },
-            { src: "img/process/dc-eth-2.jpg" },
-            { src: "img/process/dc-eth-3.jpg", wide: true }
+            { src: "img/proj/dc-look2-walk.jpg" }
           ]
         },
         {
-          label: "Realisation", title: "From the lab to the runway",
-          text: "Reviews with VerySeri Studio turned the sketches into real garments. With the whole team I supported production, up to the night of the show.",
+          label: "Realisation",
           items: [
             { src: "img/bts/dc-lab-2.jpg" }
           ]
