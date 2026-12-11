@@ -120,7 +120,6 @@ window.PORTFOLIO = {
         slug: "molteplicita",
         def: "Mostrare l’oggetto sotto più sfaccettature: sviluppare l’oggetto in una moltitudine di immaginari e sistemi.",
         excerpts: [
-          { t: "La pensée archipélique est une pensée du tremblement […] elle éclate sur tous les horizons, dans tous les sens.", a: "Édouard Glissant, Traité du Tout-Monde" },
           { t: "La lista può essere presente anche in opere non verbali: anche opere figurative o persino musicali possono essere tali da suggerire una continuazione del quadro o del brano.", a: "Umberto Eco, La vertigine della lista" },
           { t: "Una collezione, un tesoro, un museo possono essere considerati una specie di lista materiale che ha la possibilità di incrementarsi indefinitamente.", a: "Umberto Eco, La vertigine della lista" },
           { t: "Ogni vita è un’enciclopedia, una biblioteca, un inventario d’oggetti, un campionario di stili, dove tutto può essere continuamente rimescolato e riordinato in tutti i modi possibili.", a: "Italo Calvino, Lezioni americane" }
@@ -778,17 +777,6 @@ window.PORTFOLIO = {
           { q: "La lista può essere presente anche in opere non verbali: anche opere figurative o persino musicali possono essere tali da suggerire una continuazione del quadro o del brano.", by: "Umberto Eco, La vertigine della lista" },
           "Lists, for Eco, also exist in things: the treasures of medieval churches, the cabinets of curiosities, the collections of the great museums. Gathering objects is another way of telling the world without ever finishing it.",
           { q: "Una collezione, un tesoro, un museo possono essere considerati una specie di lista materiale che ha la possibilità di incrementarsi indefinitamente.", by: "Umberto Eco, La vertigine della lista" }
-        ]
-      },
-      {
-        slug: "glissant-tout-monde", author: "Édouard Glissant", title: "Traité du Tout-Monde",
-        meta: "Gallimard, 1997", themes: ["molteplicità"],
-        lead: "From the Caribbean, Glissant proposes to think like an archipelago: in relation, without a single centre, accepting what trembles.",
-        body: [
-          "Édouard Glissant was born in Martinique in 1928 and spent his life thinking about the Caribbean as a laboratory of the world: a place where languages, cultures and histories meet and transform one another. He called this process créolisation, an encounter whose outcome cannot be predicted.",
-          "In Traité du Tout-Monde he sets two ways of thinking against each other. Continental thought is the thought of systems: it looks for a root, a centre, a single truth that holds everything together. Archipelagic thought is made of islands: each one is distinct, yet they exist only in relation to one another, linked by the sea.",
-          { q: "La pensée archipélique est une pensée du tremblement […] elle éclate sur tous les horizons, dans tous les sens.", by: "Édouard Glissant, Traité du Tout-Monde" },
-          "Trembling, for Glissant, is not weakness. It is the refusal of fixed certainties, the ability to stay open to the other without absorbing it and without being absorbed. The Tout-Monde is the world as it is: diverse, connected, impossible to reduce to a single model."
         ]
       },
       {
