@@ -489,18 +489,34 @@ footer a{color:var(--ink)}footer a:hover{text-decoration:underline;text-underlin
 
 
 
-/* ---- Memo: galleria di fogli ---- */
+/* ---- Memo: box e articoli ---- */
 .mg{padding:clamp(30px,4vw,60px) var(--pad) clamp(60px,8vw,120px)}
 .mg .hd{margin-bottom:clamp(30px,4vw,60px)}
 .mg .hd h1{margin:0;font-size:clamp(48px,6.6vw,108px);line-height:.95;letter-spacing:-.04em;font-weight:400}
-.papers{columns:4 260px;column-gap:clamp(18px,2vw,30px)}
-.paper{display:block;break-inside:avoid;margin:0 0 clamp(18px,2vw,30px);padding:clamp(22px,2.2vw,34px) clamp(20px,2vw,30px) clamp(18px,1.8vw,26px);background:#f3efe4;color:#1d1c19;text-decoration:none;transform:rotate(var(--rt,0deg));box-shadow:0 1px 0 rgba(0,0,0,.05),0 14px 30px -12px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(0,0,0,.035))}
-.paper:hover{transform:rotate(0deg) translateY(-4px);box-shadow:0 1px 0 rgba(0,0,0,.05),0 22px 40px -14px rgba(0,0,0,.6)}
-.paper p{margin:0 0 .7em;font:400 clamp(15px,1.15vw,18px)/1.5 "Bodoni Moda",serif;text-wrap:pretty}
-.paper h2{margin:0 0 .5em;font:400 clamp(22px,1.8vw,28px)/1.1 "Bodoni Moda",serif}
-.paper cite{display:block;margin-top:14px;font:normal 10.5px/1.35 var(--mono);color:#8b877c;letter-spacing:.02em}
-a.paper cite{text-decoration:underline;text-underline-offset:3px}.paper audio{display:block;width:100%;height:34px;margin-top:10px}
-@media(max-width:700px){.papers{columns:1}.paper{transform:none}}
+.mboxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.mbox{display:flex;flex-direction:column;min-height:clamp(300px,26vw,400px);padding:clamp(20px,2vw,30px);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .35s,border-color .35s}
+.mbox:hover{background:rgba(255,255,255,.04);border-color:var(--mute)}
+.mbox .n,.mbox .au{font:11px var(--mono);color:var(--mute);letter-spacing:.03em}.mbox .au{margin-top:6px}
+.mbox h2{margin:auto 0 12px;padding-top:clamp(40px,5vw,80px);font-size:clamp(26px,2.3vw,38px);line-height:1.02;letter-spacing:-.02em;font-weight:400}
+.mbox p{margin:0 0 18px;font-size:14px;line-height:1.45;color:var(--mute)}
+.mbox .go{font-size:13px}.mbox .go i{font-style:normal;display:inline-block;transition:transform .3s}.mbox:hover .go i{transform:translateX(4px)}
+.mart{max-width:760px;margin:0 auto;padding:clamp(30px,4vw,60px) var(--pad) clamp(60px,8vw,120px);box-sizing:content-box}
+.mart .back{font-size:13px;color:var(--mute);text-decoration:none}.mart .back:hover{color:var(--ink)}
+.mart .au{margin:clamp(30px,4vw,56px) 0 10px;font:11px var(--mono);color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.mart h1{margin:0;font-size:clamp(40px,5.4vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:400;text-wrap:balance}
+.mart .meta{margin:14px 0 0;font:12px var(--mono);color:var(--mute)}
+.mart .lead{margin:clamp(30px,3.6vw,50px) 0 0;font-size:clamp(20px,1.8vw,26px);line-height:1.35;letter-spacing:-.01em}
+.mart audio{display:block;width:100%;margin-top:24px}
+.mart .bd{margin-top:clamp(30px,3.6vw,50px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+.mart .bd p{margin:0 0 1.1em;font-size:16.5px;line-height:1.65;text-wrap:pretty}
+.mart blockquote{margin:clamp(26px,3vw,44px) 0;padding-left:clamp(18px,2vw,28px);border-left:1px solid var(--ink)}
+.mart blockquote p{font:italic 400 clamp(19px,1.6vw,24px)/1.42 "Bodoni Moda",serif!important;margin:0!important}
+.mart blockquote cite{display:block;margin-top:12px;font:normal 11px var(--mono);color:var(--mute)}
+.mart .rel{margin-top:clamp(36px,4vw,60px);border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:140px 1fr;gap:20px}
+.mart .rel .lbl{margin:0;font-size:13px}.mart .rel div{display:flex;flex-wrap:wrap;gap:8px 18px}.mart .rel a{color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.mart .nxm{display:block;margin-top:clamp(50px,6vw,90px);padding-top:18px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.mart .nxm .lbl{display:block;font-size:13px;color:var(--mute)}.mart .nxm b{display:block;margin-top:10px;font-size:clamp(30px,3.4vw,52px);font-weight:400;letter-spacing:-.03em;line-height:1}.mart .nxm .au{margin:10px 0 0}
+@media(max-width:700px){.mart .rel{grid-template-columns:1fr;gap:10px}}
 /* ---- featured on (home): fascia a tutta larghezza fra la citazione e i progetti, testate piccole che scorrono ---- */
 .feat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:center;margin:0 var(--pad);padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .feat .lbl{grid-column:1/3;font-size:12px;margin:0;white-space:nowrap}
@@ -1481,20 +1497,28 @@ function theme(w) {
 }
 
 
-/* ---- Memo: una galleria di fogli, solo i passi e chi li ha scritti (i tuoi articoli, le tue definizioni, gli estratti, le frasi dei progetti) ---- */
-function bookOpen() {
-  const v = $('v-memo'), M = D.margins || {}, it = [];
-  (M.posts || []).forEach(x => it.push({ h: x.title, t: [].concat(x.text || []), a: x.date || '', au: x.audio }));
-  themes.forEach(w => { const t = tpage(w);
-    if (t.def) it.push({ t: [t.def], a: D.name, own: 1 });
-    (t.excerpts || []).forEach(x => it.push({ t: [x.t], a: x.a || '' })); });
-  P.filter(p => p.poem && !p.draft && !p.hidden).forEach(p => it.push({ t: [p.poem], a: p.title, href: '#' + p.id, own: 1 }));
-  // mescolati, ma sempre nello stesso ordine: un passo di altri e uno tuo, alternati
-  const oth = it.filter(x => !x.own), own = it.filter(x => x.own), mix = [];
-  for (let k = 0; k < Math.max(oth.length, own.length); k++) { if (oth[k]) mix.push(oth[k]); if (own[k]) mix.push(own[k]); }
-  v.innerHTML = `<section class="mg"><div class="hd"><h1 class="serif">${esc(T('Memo'))}</h1></div>
-    <div class="papers">${mix.map((x, k) => `<${x.href ? `a href="${esc(x.href)}"` : 'figure'} class="paper${x.h ? ' post' : ''}" style="--rt:${((k * 37) % 7 - 3) * .45}deg">${x.h ? `<h2>${esc(x.h)}</h2>` : ''}${x.t.map(t => `<p>${x.h || /^[“"«]/.test(t) ? esc(t) : `“${esc(t)}”`}</p>`).join('')}${x.au ? `<audio controls preload="none" src="${esc(x.au)}"></audio>` : ''}${x.a ? `<cite>${esc(x.a)}</cite>` : ''}</${x.href ? 'a' : 'figure'}>`).join('')}</div></section>`;
-  if (!reduce) playView(v, '.paper');
+/* ---- Memo: box che aprono articoli interi (#memo/slug); in fondo i progetti che condividono le parole chiave ---- */
+const MEMO = ((D.memo || {}).articles || []);
+function bookOpen(slug) {
+  const v = $('v-memo'), a = MEMO.find(x => x.slug === slug);
+  if (!a) {
+    v.innerHTML = `<section class="mg"><div class="hd"><h1 class="serif">${esc(T('Memo'))}</h1></div>
+      <div class="mboxes">${MEMO.map((x, k) => `<a class="mbox" href="#memo/${esc(x.slug)}"><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="au">${esc(x.author)}</span><h2 class="serif">${esc(x.title)}</h2><p>${esc(x.lead || '')}</p><span class="go">${T('Read')} <i>→</i></span></a>`).join('')}</div></section>`;
+    if (!reduce) playView(v, '.mbox');
+    return;
+  }
+  const k = MEMO.indexOf(a), nx = MEMO[(k + 1) % MEMO.length];
+  const rel = P.filter(p => !p.draft && !p.hidden && (p.words || []).some(w => (a.themes || []).includes(w)));
+  v.innerHTML = `<article class="mart">
+    <a class="back" href="#memo">← ${T('Back to Memo')}</a>
+    <p class="au">${esc(a.author)}</p><h1 class="serif">${esc(a.title)}</h1>${a.meta ? `<p class="meta">${esc(a.meta)}</p>` : ''}
+    ${a.lead ? `<p class="lead">${esc(a.lead)}</p>` : ''}
+    ${a.audio ? `<audio controls preload="none" src="${esc(a.audio)}"></audio>` : ''}
+    <div class="bd">${(a.body || []).map(x => typeof x === 'string' ? `<p>${esc(x)}</p>` : `<blockquote><p>“${esc(x.q)}”</p>${x.by ? `<cite>${esc(x.by)}</cite>` : ''}</blockquote>`).join('')}</div>
+    ${rel.length ? `<div class="rel"><p class="lbl">${T('In the projects')}</p><div>${rel.map(p => `<a href="#${esc(p.id)}">${esc(p.title)}</a>`).join('')}</div></div>` : ''}
+    ${nx !== a ? `<a class="nxm" href="#memo/${esc(nx.slug)}"><span class="lbl">${T('Next memo')}</span><b class="serif">${esc(nx.title)}</b><span class="au">${esc(nx.author)}</span></a>` : ''}
+  </article>`;
+  if (!reduce) playView(v, '.mart > *, .mart .bd > *');
 }
 /* routing */
 // pagina About nascosta finché D.showAbout non è true (in content.js)
@@ -1518,18 +1542,19 @@ function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const pi = P.findIndex(p => p.id === h);
   const tw = themes.find(w => tpage(w).slug === h);
-  const v = pi > -1 ? 'project' : tw ? 'theme' : VIEWS.includes(h) ? h : 'home';
+  const ms = h.startsWith('memo/') ? h.slice(5) : null, ma = ms && MEMO.find(x => x.slug === ms);
+  const v = pi > -1 ? 'project' : tw ? 'theme' : ma ? 'memo' : VIEWS.includes(h) ? h : 'home';
   if (pi > -1) project(pi);
   if (tw) theme(tw);
   const from = backSel; backSel = pi > -1 ? `.pn[data-i="${pi}"]` : tw ? `.wd[data-w="${tw}"]` : null;
   if (flowRO) { flowRO.disconnect(); flowRO = null; }
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
   document.querySelectorAll('#nav a, header .cta').forEach(a => a.classList.toggle('on', a.dataset.v === v));
-  document.title = (pi > -1 ? P[pi].title + ' · ' : tw ? cap(tw) + ' · ' : v !== 'home' ? (v === 'cv' ? T('About me') : T(v[0].toUpperCase() + v.slice(1))) + ' · ' : '') + D.name;
+  document.title = (pi > -1 ? P[pi].title + ' · ' : ma ? ma.title + ' · ' : tw ? cap(tw) + ' · ' : v !== 'home' ? (v === 'cv' ? T('About me') : T(v[0].toUpperCase() + v.slice(1))) + ' · ' : '') + D.name;
   document.documentElement.style.setProperty('--hh', document.querySelector('header').offsetHeight + 'px');
   scrollTo(0, 0);
   if (v === 'cv') playCv();
-  if (v === 'memo') bookOpen();
+  if (v === 'memo') bookOpen(ma ? ma.slug : null);
   if (v === 'contact') playView($('v-contact'), '.pic, .tx h1, .tx li, .tx p');
   if (v === 'gallery') { requestAnimationFrame(() => { layoutNet(); const tg = from && net.querySelector(from); if (tg) tg.scrollIntoView({ block: 'center' }); netSeen = true; typeNet(); backToIx = false; }); }
   if (v === 'home') { netSeen = false; requestAnimationFrame(() => { fitHg(); const tg = from && document.querySelector('#v-home ' + from); if (tg) tg.scrollIntoView({ block: 'center' }); else { typeHero(); drawSketch(); } backToIx = false; }); }
