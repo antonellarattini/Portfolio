@@ -10,7 +10,6 @@
 */
 window.PORTFOLIO_IT = {
   role: "Product & Service Designer",
-  margins: { lead: "Appunti scritti a bordo dei progetti: pensieri, definizioni e i passi di libri a cui torno sempre.", intro: "Pensieri, definizioni e i libri a cui torno sempre. Gira pagina." },
   cvLead: "Lavoro all’incrocio tra design, management, arte e musica. Mi piace esplorare modi e metodi sempre diversi per raccontare le idee ai clienti, usando linguaggi diversi per suscitare emozioni.",
   cvBio: "", // vuoto: in About me solo il testo del portfolio PDF (cvLead)
   statement: "Product designer con un background in comunicazione, UI e UX. Trasformo la complessità industriale e i bisogni in storytelling visivo d’impatto, dal primo schizzo al pitch finale.",
@@ -452,7 +451,7 @@ window.PORTFOLIO_IT = {
 /* testi fissi dell'interfaccia (menu, titoli delle sezioni, bottoni) */
 window.UI_IT = {
   "LinkedIn post": "Post LinkedIn", "Open on LinkedIn": "Apri su LinkedIn", "A City That Listens on LinkedIn": "A City That Listens su LinkedIn",
-  "Gallery": "Galleria", "Notes": "Appunti", "Contents": "Indice", "From the projects": "Dai progetti", "Previous page": "Pagina precedente", "Next page": "Pagina successiva", "About": "Filosofia", "About me": "Chi sono", "Contact": "Contatti",
+  "Gallery": "Galleria", "About": "Filosofia", "About me": "Chi sono", "Contact": "Contatti",
   "Projects": "Progetti", "All Projects": "Tutti i progetti", "Scroll to the projects": "Scorri fino ai progetti",
   "Image coming soon": "Immagine in arrivo", "Images coming soon": "Immagini in arrivo",
   "Featured on": "Pubblicato su", "View project": "Vedi il progetto",
