@@ -34,15 +34,6 @@ window.PORTFOLIO_IT = {
         ]
       },
       {
-        lead: "Dai Caraibi, Glissant propone di pensare come un arcipelago: in relazione, senza un centro unico, accettando ciò che trema.",
-        body: [
-          "Édouard Glissant nacque in Martinica nel 1928 e passò la vita a pensare i Caraibi come un laboratorio del mondo: un luogo dove lingue, culture e storie si incontrano e si trasformano a vicenda. Chiamò questo processo créolisation, un incontro di cui non si può prevedere il risultato.",
-          "Nel Traité du Tout-Monde mette a confronto due modi di pensare. Il pensiero continentale è il pensiero dei sistemi: cerca una radice, un centro, una verità unica che tenga tutto insieme. Il pensiero arcipelagico è fatto di isole: ognuna è distinta, ma esistono solo in relazione le une con le altre, legate dal mare.",
-          { q: "La pensée archipélique est une pensée du tremblement […] elle éclate sur tous les horizons, dans tous les sens.", by: "Édouard Glissant, Traité du Tout-Monde" },
-          "Il tremore, per Glissant, non è debolezza. È il rifiuto delle certezze fisse, la capacità di restare aperti all’altro senza assorbirlo e senza esserne assorbiti. Il Tout-Monde è il mondo così com’è: diverso, connesso, impossibile da ridurre a un modello solo."
-        ]
-      },
-      {
         title: "Il progetto delicato", meta: "Studio Alchimia, Milano",
         lead: "Con lo Studio Alchimia, Alessandro Mendini ha immaginato un design che non si impone, fatto di amore, magia e memoria.",
         body: [
