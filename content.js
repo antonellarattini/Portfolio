@@ -749,6 +749,13 @@ window.PORTFOLIO = {
 
   // LOGO GALLERY: griglia in fondo alla galleria, loghi bianchi su nero.
   // project: id di un progetto = il logo si apre come pagina di progetto
+  // MEMO: una galleria di fogli (fra Gallery e About me), solo i passi con il loro autore.
+  // Si riempie da sola con le tue definizioni e gli estratti delle parole chiave (themePages) e con le frasi dei progetti.
+  // Per pubblicare un tuo pensiero aggiungilo in posts: { title: "Titolo", date: "Dicembre 2026", text: ["primo paragrafo", "secondo paragrafo"], audio: "audio/nome.mp3" }
+  // (audio è facoltativo: metti il file nella cartella audio e compare il lettore sul foglio)
+  margins: {
+    posts: []
+  },
   logoGallery: { // url: link all'organizzazione (Instagram, sito); se manca, "project" apre la pagina del progetto
     label: "Freelance",
     title: "Brand Identity",

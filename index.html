@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antonella Rattini · Portfolio</title>
+<title>Antonella Rattini</title>
 <link rel="artifact-thumbnail" href="img/thumb.jpg">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="img/favicon.svg?v=20261211" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png?v=20261211" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261211">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&display=swap" rel="stylesheet">
@@ -488,6 +488,19 @@ footer a{color:var(--ink)}footer a:hover{text-decoration:underline;text-underlin
 .lip{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin:clamp(24px,3vw,40px) 0 0}.lie{margin:0;display:flex;flex-direction:column;gap:10px;align-items:center;width:min(504px,100%)}.lie iframe{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}.lie a{font-size:14px;color:var(--mute)}.lic{display:flex;align-items:center;gap:16px;padding:18px 22px;min-height:44px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;width:min(504px,100%);transition:border-color .2s}.lic:hover{border-color:var(--ink)}.lic .lin{flex:none;width:40px;height:40px;border-radius:6px;background:#0a66c2;color:#fff;font:700 20px/40px Arial,sans-serif;text-align:center}.lic b{display:block;font-weight:500;font-size:17px}.lic small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
 
 
+
+/* ---- Memo: galleria di fogli ---- */
+.mg{padding:clamp(30px,4vw,60px) var(--pad) clamp(60px,8vw,120px)}
+.mg .hd{margin-bottom:clamp(30px,4vw,60px)}
+.mg .hd h1{margin:0;font-size:clamp(48px,6.6vw,108px);line-height:.95;letter-spacing:-.04em;font-weight:400}
+.papers{columns:4 260px;column-gap:clamp(18px,2vw,30px)}
+.paper{display:block;break-inside:avoid;margin:0 0 clamp(18px,2vw,30px);padding:clamp(22px,2.2vw,34px) clamp(20px,2vw,30px) clamp(18px,1.8vw,26px);background:#f3efe4;color:#1d1c19;text-decoration:none;transform:rotate(var(--rt,0deg));box-shadow:0 1px 0 rgba(0,0,0,.05),0 14px 30px -12px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(0,0,0,.035))}
+.paper:hover{transform:rotate(0deg) translateY(-4px);box-shadow:0 1px 0 rgba(0,0,0,.05),0 22px 40px -14px rgba(0,0,0,.6)}
+.paper p{margin:0 0 .7em;font:400 clamp(15px,1.15vw,18px)/1.5 "Bodoni Moda",serif;text-wrap:pretty}
+.paper h2{margin:0 0 .5em;font:400 clamp(22px,1.8vw,28px)/1.1 "Bodoni Moda",serif}
+.paper cite{display:block;margin-top:14px;font:normal 10.5px/1.35 var(--mono);color:#8b877c;letter-spacing:.02em}
+a.paper cite{text-decoration:underline;text-underline-offset:3px}.paper audio{display:block;width:100%;height:34px;margin-top:10px}
+@media(max-width:700px){.papers{columns:1}.paper{transform:none}}
 /* ---- featured on (home): fascia a tutta larghezza fra la citazione e i progetti, testate piccole che scorrono ---- */
 .feat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:center;margin:0 var(--pad);padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .feat .lbl{grid-column:1/3;font-size:12px;margin:0;white-space:nowrap}
@@ -539,7 +552,7 @@ header{transition:transform .3s ease}header.hid{transform:translateY(-100%)}
 <body>
 <header>
   <a class="brand" href="#">Antonella Rattini</a>
-  <nav id="nav"><a href="#gallery" data-v="gallery">Gallery</a><span class="sep">|</span><a href="#about" data-v="about" class="ab-l">About</a><span class="sep ab-l">|</span><a href="#cv" data-v="cv">About me</a></nav>
+  <nav id="nav"><a href="#gallery" data-v="gallery">Gallery</a><span class="sep">|</span><a href="#memo" data-v="memo">Memo</a><span class="sep">|</span><a href="#about" data-v="about" class="ab-l">About</a><span class="sep ab-l">|</span><a href="#cv" data-v="cv">About me</a></nav>
   <div class="hr"><span class="lng" role="group" aria-label="Language"><a href="?lang=it" data-l="it" lang="it">IT</a><span class="sep">|</span><a href="?lang=en" data-l="en" lang="en">EN</a></span><a class="cta" href="#contact" data-v="contact">Let’s talk <i>→</i></a></div>
 </header>
 
@@ -561,6 +574,7 @@ header{transition:transform .3s ease}header.hid{transform:translateY(-100%)}
     <div class="net" id="net"><svg class="threads" id="threads" aria-hidden="true"></svg></div>
   </div>
   <div class="view" id="v-about"></div>
+  <div class="view" id="v-memo"></div>
   <div class="view" id="v-cv"></div>
   <div class="view" id="v-contact"></div>
   <div class="view" id="v-project"></div>
@@ -578,9 +592,9 @@ header{transition:transform .3s ease}header.hid{transform:translateY(-100%)}
   <div class="c" id="lbc"></div>
 </div>
 
-<script src="img/proj/sizes.js"></script>
-<script src="content.js"></script>
-<script src="content-it.js"></script>
+<script src="img/proj/sizes.js?v=20261211"></script>
+<script src="content.js?v=20261211"></script>
+<script src="content-it.js?v=20261211"></script>
 <script>
 /* lingua: ?lang=it|en, poi la scelta salvata, poi la lingua del browser. In italiano i testi di content-it.js sostituiscono quelli inglesi */
 (function () {
@@ -609,15 +623,15 @@ header{transition:transform .3s ease}header.hid{transform:translateY(-100%)}
   D.projects = D.projects.map(p => projects && projects[p.id] ? merge(p, projects[p.id]) : p);
 })();
 </script>
-<script src="img/ui/car-sketch.js"></script>
-<script src="img/ui/hero-sketches.js"></script>
+<script src="img/ui/car-sketch.js?v=20261211"></script>
+<script src="img/ui/hero-sketches.js?v=20261211"></script>
 <script>
 {
 const D = window.PORTFOLIO;
 const P = D.projects.filter(p => !p.hidden);
 const T = window.T || (s => s);
 /* testi fissi dell'HTML nella lingua scelta + selettore IT | EN */
-document.querySelectorAll('#nav a').forEach(a => { const k = { home: 'Gallery', gallery: 'Gallery', about: 'About', cv: 'About me' }[a.dataset.v]; if (k) a.textContent = T(k); });
+document.querySelectorAll('#nav a').forEach(a => { const k = { home: 'Gallery', gallery: 'Gallery', memo: 'Memo', about: 'About', cv: 'About me' }[a.dataset.v]; if (k) a.textContent = T(k); });
 document.querySelector('header .cta').firstChild.textContent = T('Let’s talk') + ' ';
 document.querySelector('.down span').textContent = T('Projects'); document.querySelector('.down').setAttribute('aria-label', T('Scroll to the projects'));
 [['lb', 'Enlarged page'], ['lbx', 'Close'], ['lbp', 'Previous'], ['lbn', 'Next']].forEach(([id, k]) => document.getElementById(id).setAttribute('aria-label', T(k)));
@@ -1143,9 +1157,10 @@ if (LG && (LG.items || []).length) $('lgg').innerHTML = `<div class="hd"><p clas
   <div class="lgd">${(() => { const n = LG.items.length;
     const one = (x, hid) => { const pr = !x.url && x.project && P.find(p => p.id === x.project), href = x.url || (pr ? '#' + pr.id : ''), h = hid ? ' tabindex="-1" aria-hidden="true"' : '';
       return `<${href ? `a href="${esc(href)}"${x.url ? ' target="_blank" rel="noopener"' : ''}${h} title="${esc(x.name)}"` : `div title="${esc(x.name)}"${h}`} class="t${x.wide ? ' wd2' : ''}"><img src="${esc(x.src)}" alt="${hid ? '' : esc(x.name) + ' logo'}" loading="lazy"${x.scale ? ` style="transform:scale(${+x.scale})"` : ''}></${href ? 'a' : 'div'}>`; };
-    // due righe: stessi loghi, partenze diverse, direzioni alterne, sfalsate in orizzontale
+    // due righe: stessi loghi ma la seconda parte da metà lista e scorre nello stesso verso e alla stessa velocità,
+    // sfalsata di mezzo logo (a mattoncino): due loghi uguali non si trovano mai uno sopra l'altro
     return [0, 1].map(ri => { const seq = LG.items.map((_, j) => LG.items[(j + ri * Math.ceil(n / 2)) % n]);
-      return `<div class="lr" style="--r:${ri};--dx:${[-4, 5][ri]}%"><div class="rw${ri % 2 ? ' rev' : ''}" style="--dur:${[90, 110][ri]}s;--dl:-${[0, 40][ri]}s">${seq.map(x => one(x, ri > 0)).join('')}${seq.map(x => one(x, true)).join('')}</div></div>`; }).join(''); })()}</div>${LG.note ? `<p class="lgnote">${esc(LG.note)}</p>` : ''}`;
+      return `<div class="lr" style="--r:${ri};--dx:${ri ? 'calc(clamp(130px,12vw,180px) / -2)' : '0px'}"><div class="rw" style="--dur:100s;--dl:0s">${seq.map(x => one(x, ri > 0)).join('')}${seq.map(x => one(x, true)).join('')}</div></div>`; }).join(''); })()}</div>${LG.note ? `<p class="lgnote">${esc(LG.note)}</p>` : ''}`;
 if (LG && (LG.items || []).length) { const g = document.querySelector('#lgg .lgd'); if (reduce || !('IntersectionObserver' in window)) g.classList.add('in'); else { const lio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { g.classList.add('in'); lio.disconnect(); } }), { threshold: 0.15 }); lio.observe(g); } }
 else $('lgg').remove();
 
@@ -1465,10 +1480,26 @@ function theme(w) {
   $('v-theme').querySelector('[data-back]').addEventListener('click', ev => { ev.preventDefault(); backToIx = true; location.hash = 'gallery'; });
 }
 
+
+/* ---- Memo: una galleria di fogli, solo i passi e chi li ha scritti (i tuoi articoli, le tue definizioni, gli estratti, le frasi dei progetti) ---- */
+function bookOpen() {
+  const v = $('v-memo'), M = D.margins || {}, it = [];
+  (M.posts || []).forEach(x => it.push({ h: x.title, t: [].concat(x.text || []), a: x.date || '', au: x.audio }));
+  themes.forEach(w => { const t = tpage(w);
+    if (t.def) it.push({ t: [t.def], a: D.name, own: 1 });
+    (t.excerpts || []).forEach(x => it.push({ t: [x.t], a: x.a || '' })); });
+  P.filter(p => p.poem && !p.draft && !p.hidden).forEach(p => it.push({ t: [p.poem], a: p.title, href: '#' + p.id, own: 1 }));
+  // mescolati, ma sempre nello stesso ordine: un passo di altri e uno tuo, alternati
+  const oth = it.filter(x => !x.own), own = it.filter(x => x.own), mix = [];
+  for (let k = 0; k < Math.max(oth.length, own.length); k++) { if (oth[k]) mix.push(oth[k]); if (own[k]) mix.push(own[k]); }
+  v.innerHTML = `<section class="mg"><div class="hd"><h1 class="serif">${esc(T('Memo'))}</h1></div>
+    <div class="papers">${mix.map((x, k) => `<${x.href ? `a href="${esc(x.href)}"` : 'figure'} class="paper${x.h ? ' post' : ''}" style="--rt:${((k * 37) % 7 - 3) * .45}deg">${x.h ? `<h2>${esc(x.h)}</h2>` : ''}${x.t.map(t => `<p>${x.h || /^[“"«]/.test(t) ? esc(t) : `“${esc(t)}”`}</p>`).join('')}${x.au ? `<audio controls preload="none" src="${esc(x.au)}"></audio>` : ''}${x.a ? `<cite>${esc(x.a)}</cite>` : ''}</${x.href ? 'a' : 'figure'}>`).join('')}</div></section>`;
+  if (!reduce) playView(v, '.paper');
+}
 /* routing */
 // pagina About nascosta finché D.showAbout non è true (in content.js)
 if (!D.showAbout) document.querySelectorAll('.ab-l').forEach(e => e.remove());
-const VIEWS = D.showAbout ? ['gallery', 'about', 'cv', 'contact'] : ['gallery', 'cv', 'contact'];
+const VIEWS = D.showAbout ? ['gallery', 'memo', 'about', 'cv', 'contact'] : ['gallery', 'memo', 'cv', 'contact'];
 // tornando alla home da un progetto o da una parola chiave, la pagina si riposiziona sulla sua foto/parola nella galleria
 let built = false, backToIx = false, backSel = null;
 // About me: i blocchi compaiono riga per riga, dall'alto verso il basso, con una dissolvenza sfocata
@@ -1498,6 +1529,7 @@ function route() {
   document.documentElement.style.setProperty('--hh', document.querySelector('header').offsetHeight + 'px');
   scrollTo(0, 0);
   if (v === 'cv') playCv();
+  if (v === 'memo') bookOpen();
   if (v === 'contact') playView($('v-contact'), '.pic, .tx h1, .tx li, .tx p');
   if (v === 'gallery') { requestAnimationFrame(() => { layoutNet(); const tg = from && net.querySelector(from); if (tg) tg.scrollIntoView({ block: 'center' }); netSeen = true; typeNet(); backToIx = false; }); }
   if (v === 'home') { netSeen = false; requestAnimationFrame(() => { fitHg(); const tg = from && document.querySelector('#v-home ' + from); if (tg) tg.scrollIntoView({ block: 'center' }); else { typeHero(); drawSketch(); } backToIx = false; }); }
