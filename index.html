@@ -4,6 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antonella Rattini</title>
+<meta name="description" content="Antonella Rattini, Product &amp; Service Designer based in Milan and Trento. Selected projects in product, service, brand identity and exhibition design.">
+<meta name="author" content="Antonella Rattini">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://antonellarattini.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Antonella Rattini">
+<meta property="og:title" content="Antonella Rattini">
+<meta property="og:description" content="Selected projects in product, service, brand identity and exhibition design.">
+<meta property="og:url" content="https://antonellarattini.github.io/">
+<meta property="og:image" content="https://antonellarattini.github.io/img/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://antonellarattini.github.io/?lang=en">
+<link rel="alternate" hreflang="it" href="https://antonellarattini.github.io/?lang=it">
+<link rel="alternate" hreflang="x-default" href="https://antonellarattini.github.io/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Antonella Rattini","url":"https://antonellarattini.github.io/","jobTitle":"Product & Service Designer","image":"https://antonellarattini.github.io/img/thumb.jpg","address":{"@type":"PostalAddress","addressLocality":"Milano","addressCountry":"IT"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Politecnico di Milano"},"sameAs":["https://www.linkedin.com/in/antonella-rattini/"]}
+</script>
 <link rel="artifact-thumbnail" href="img/thumb.jpg">
 <link rel="icon" href="img/favicon.svg?v=20261211" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png?v=20261211" sizes="32x32" type="image/png">
@@ -511,7 +532,7 @@ footer a{color:var(--ink)}footer a:hover{text-decoration:underline;text-underlin
 .mart .bd{margin-top:clamp(30px,3.6vw,50px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
 .mart .bd p{margin:0 0 1.1em;font-size:16.5px;line-height:1.65;text-wrap:pretty}
 .mart blockquote{margin:clamp(26px,3vw,44px) 0;padding-left:clamp(18px,2vw,28px);border-left:1px solid var(--ink)}
-.mart blockquote p{font:italic 400 clamp(19px,1.6vw,24px)/1.42 "Bodoni Moda",serif!important;margin:0!important}
+.mart blockquote p{font:italic 400 clamp(19px,1.6vw,24px)/1.42 "Bodoni Moda",serif!important;margin:0!important}.mart blockquote p+p{margin-top:.9em!important}
 .mart blockquote cite{display:block;margin-top:12px;font:normal 11px var(--mono);color:var(--mute)}
 .mart .rel{margin-top:clamp(36px,4vw,60px);border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:140px 1fr;gap:20px}
 .mart .rel .lbl{margin:0;font-size:13px}.mart .rel div{display:flex;flex-wrap:wrap;gap:8px 18px}.mart .rel a{color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -570,7 +591,7 @@ header{transition:transform .3s ease}header.hid{transform:translateY(-100%)}
 <header>
   <a class="brand" href="#">Antonella Rattini</a>
   <nav id="nav"><a href="#gallery" data-v="gallery">Gallery</a><span class="sep">|</span><a href="#memo" data-v="memo">Memo</a><span class="sep">|</span><a href="#about" data-v="about" class="ab-l">About</a><span class="sep ab-l">|</span><a href="#cv" data-v="cv">About me</a></nav>
-  <div class="hr"><span class="lng" role="group" aria-label="Language"><a href="?lang=it" data-l="it" lang="it">IT</a><span class="sep">|</span><a href="?lang=en" data-l="en" lang="en">EN</a></span><a class="cta" href="#contact" data-v="contact">Let’s talk <i>→</i></a></div>
+  <div class="hr"><span class="lng" role="group" aria-label="Language"><a href="?lang=it" data-l="it" lang="it">IT</a><span class="sep">|</span><a href="?lang=en" data-l="en" lang="en">EN</a></span><a class="cta" href="#contact" data-v="contact">Write to me <i>→</i></a></div>
 </header>
 
 <main>
@@ -649,7 +670,7 @@ const P = D.projects.filter(p => !p.hidden);
 const T = window.T || (s => s);
 /* testi fissi dell'HTML nella lingua scelta + selettore IT | EN */
 document.querySelectorAll('#nav a').forEach(a => { const k = { home: 'Gallery', gallery: 'Gallery', memo: 'Memo', about: 'About', cv: 'About me' }[a.dataset.v]; if (k) a.textContent = T(k); });
-document.querySelector('header .cta').firstChild.textContent = T('Let’s talk') + ' ';
+document.querySelector('header .cta').firstChild.textContent = T('Write to me') + ' ';
 document.querySelector('.down span').textContent = T('Projects'); document.querySelector('.down').setAttribute('aria-label', T('Scroll to the projects'));
 [['lb', 'Enlarged page'], ['lbx', 'Close'], ['lbp', 'Previous'], ['lbn', 'Next']].forEach(([id, k]) => document.getElementById(id).setAttribute('aria-label', T(k)));
 document.querySelectorAll('.lng a').forEach(a => {
@@ -1212,7 +1233,7 @@ if (D.phone) ctRows.push(`<li><a href="tel:${esc(D.phone.replace(/\s/g, ''))}"><
 if (D.linkedin) ctRows.push(`<li><a href="${esc(D.linkedin)}" target="_blank" rel="noopener"><b>LinkedIn</b><i>↗</i></a></li>`);
 if (D.instagram) ctRows.push(`<li><a href="${esc(D.instagram)}" target="_blank" rel="noopener"><b>Instagram</b><i>↗</i></a></li>`);
 /* fine della home e di About me: invito a scrivermi, porta alla pagina contatti */
-const talkHtml = () => `<a class="talk" href="#contact"><p class="lbl">${T('Contact')}</p><b class="serif">${T('Let’s talk')}${D.email ? `<small>${esc(D.email)}</small>` : ''}</b><i aria-hidden="true">→</i></a>`;
+const talkHtml = () => `<a class="talk" href="#contact"><p class="lbl">${T('Contact')}</p><b class="serif">${T('Write to me')}${D.email ? `<small>${esc(D.email)}</small>` : ''}</b><i aria-hidden="true">→</i></a>`;
 $('htalk').innerHTML = talkHtml();
 $('v-cv').insertAdjacentHTML('beforeend', `<div class="talkw">${talkHtml()}</div>`);
 
@@ -1504,19 +1525,16 @@ function bookOpen(slug) {
   const v = $('v-memo'), a = MEMO.find(x => x.slug === slug);
   if (!a) {
     v.innerHTML = `<section class="mg"><div class="hd"><h1 class="serif">${esc(T('Memo'))}</h1></div>
-      <div class="mboxes">${MEMO.map((x, k) => `<a class="mbox" href="#memo/${esc(x.slug)}"><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="au">${esc(x.author)}</span><h2 class="serif">${esc(x.title)}</h2>${(q => q ? `<p class="q">“${esc(q.q)}”</p>` : '')((x.body || []).find(b => b && b.q))}<span class="go">${T('Read')} <i>→</i></span></a>`).join('')}</div></section>`;
+      <div class="mboxes">${MEMO.map((x, k) => `<a class="mbox" href="#memo/${esc(x.slug)}"><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="au">${esc(x.author)}</span><h2 class="serif">${esc(x.title)}</h2>${(q => q ? `<p class="q">“${esc([].concat(q.q)[0])}”</p>` : '')((x.body || []).find(b => b && b.q))}<span class="go">${T('Read')} <i>→</i></span></a>`).join('')}</div></section>`;
     if (!reduce) playView(v, '.mbox');
     return;
   }
   const k = MEMO.indexOf(a), nx = MEMO[(k + 1) % MEMO.length];
-  const rel = P.filter(p => !p.draft && !p.hidden && (p.words || []).some(w => (a.themes || []).includes(w)));
   v.innerHTML = `<article class="mart">
     <a class="back" href="#memo">← ${T('Back to Memo')}</a>
-    <p class="au">${esc(a.author)}</p><h1 class="serif">${esc(a.title)}</h1>${a.meta ? `<p class="meta">${esc(a.meta)}</p>` : ''}
-    ${a.lead ? `<p class="lead">${esc(a.lead)}</p>` : ''}
+    <p class="au">${esc(a.author)}</p><h1 class="serif">${esc(a.title)}</h1>
     ${a.audio ? `<audio controls preload="none" src="${esc(a.audio)}"></audio>` : ''}
-    <div class="bd">${(a.body || []).map(x => typeof x === 'string' ? `<p>${esc(x)}</p>` : `<blockquote><p>“${esc(x.q)}”</p>${x.by ? `<cite>${esc(x.by)}</cite>` : ''}</blockquote>`).join('')}</div>
-    ${rel.length ? `<div class="rel"><p class="lbl">${T('In the projects')}</p><div>${rel.map(p => `<a href="#${esc(p.id)}">${esc(p.title)}</a>`).join('')}</div></div>` : ''}
+    <div class="bd">${(a.body || []).map(x => typeof x === 'string' ? `<p>${esc(x)}</p>` : `<blockquote>${[].concat(x.q).map((t, j, all) => `<p>${j ? '' : '“'}${esc(t)}${j === all.length - 1 ? '”' : ''}</p>`).join('')}${x.by ? `<cite>${esc(x.by)}</cite>` : ''}</blockquote>`).join('')}</div>
     ${nx !== a ? `<a class="nxm" href="#memo/${esc(nx.slug)}"><span class="lbl">${T('Next memo')}</span><b class="serif">${esc(nx.title)}</b><span class="au">${esc(nx.author)}</span></a>` : ''}
   </article>`;
   if (!reduce) playView(v, '.mart > *, .mart .bd > *');
