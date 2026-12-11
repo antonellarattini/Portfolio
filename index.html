@@ -499,6 +499,7 @@ footer a{color:var(--ink)}footer a:hover{text-decoration:underline;text-underlin
 .mbox .n,.mbox .au{font:11px var(--mono);color:var(--mute);letter-spacing:.03em}.mbox .au{margin-top:6px}
 .mbox h2{margin:auto 0 12px;padding-top:clamp(40px,5vw,80px);font-size:clamp(26px,2.3vw,38px);line-height:1.02;letter-spacing:-.02em;font-weight:400}
 .mbox p{margin:0 0 18px;font-size:14px;line-height:1.45;color:var(--mute)}
+.mbox p.q{font:italic 400 16px/1.42 "Bodoni Moda",serif;color:var(--ink);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .mbox .go{font-size:13px}.mbox .go i{font-style:normal;display:inline-block;transition:transform .3s}.mbox:hover .go i{transform:translateX(4px)}
 .mart{max-width:760px;margin:0 auto;padding:clamp(30px,4vw,60px) var(--pad) clamp(60px,8vw,120px);box-sizing:content-box}
 .mart .back{font-size:13px;color:var(--mute);text-decoration:none}.mart .back:hover{color:var(--ink)}
@@ -1503,7 +1504,7 @@ function bookOpen(slug) {
   const v = $('v-memo'), a = MEMO.find(x => x.slug === slug);
   if (!a) {
     v.innerHTML = `<section class="mg"><div class="hd"><h1 class="serif">${esc(T('Memo'))}</h1></div>
-      <div class="mboxes">${MEMO.map((x, k) => `<a class="mbox" href="#memo/${esc(x.slug)}"><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="au">${esc(x.author)}</span><h2 class="serif">${esc(x.title)}</h2><p>${esc(x.lead || '')}</p><span class="go">${T('Read')} <i>→</i></span></a>`).join('')}</div></section>`;
+      <div class="mboxes">${MEMO.map((x, k) => `<a class="mbox" href="#memo/${esc(x.slug)}"><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="au">${esc(x.author)}</span><h2 class="serif">${esc(x.title)}</h2>${(q => q ? `<p class="q">“${esc(q.q)}”</p>` : '')((x.body || []).find(b => b && b.q))}<span class="go">${T('Read')} <i>→</i></span></a>`).join('')}</div></section>`;
     if (!reduce) playView(v, '.mbox');
     return;
   }
