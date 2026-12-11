@@ -591,7 +591,7 @@ header{transition:transform .3s ease}header.hid{transform:translateY(-100%)}
 <header>
   <a class="brand" href="#">Antonella Rattini</a>
   <nav id="nav"><a href="#gallery" data-v="gallery">Gallery</a><span class="sep">|</span><a href="#memo" data-v="memo">Memo</a><span class="sep">|</span><a href="#about" data-v="about" class="ab-l">About</a><span class="sep ab-l">|</span><a href="#cv" data-v="cv">About me</a></nav>
-  <div class="hr"><span class="lng" role="group" aria-label="Language"><a href="?lang=it" data-l="it" lang="it">IT</a><span class="sep">|</span><a href="?lang=en" data-l="en" lang="en">EN</a></span><a class="cta" href="#contact" data-v="contact">Write to me <i>→</i></a></div>
+  <div class="hr"><span class="lng" role="group" aria-label="Language"><a href="?lang=it" data-l="it" lang="it">IT</a><span class="sep">|</span><a href="?lang=en" data-l="en" lang="en">EN</a></span><a class="cta" href="#contact" data-v="contact">Scrivimi <i>→</i></a></div>
 </header>
 
 <main>
@@ -670,7 +670,7 @@ const P = D.projects.filter(p => !p.hidden);
 const T = window.T || (s => s);
 /* testi fissi dell'HTML nella lingua scelta + selettore IT | EN */
 document.querySelectorAll('#nav a').forEach(a => { const k = { home: 'Gallery', gallery: 'Gallery', memo: 'Memo', about: 'About', cv: 'About me' }[a.dataset.v]; if (k) a.textContent = T(k); });
-document.querySelector('header .cta').firstChild.textContent = T('Write to me') + ' ';
+document.querySelector('header .cta').firstChild.textContent = T('Scrivimi') + ' ';
 document.querySelector('.down span').textContent = T('Projects'); document.querySelector('.down').setAttribute('aria-label', T('Scroll to the projects'));
 [['lb', 'Enlarged page'], ['lbx', 'Close'], ['lbp', 'Previous'], ['lbn', 'Next']].forEach(([id, k]) => document.getElementById(id).setAttribute('aria-label', T(k)));
 document.querySelectorAll('.lng a').forEach(a => {
@@ -1233,7 +1233,7 @@ if (D.phone) ctRows.push(`<li><a href="tel:${esc(D.phone.replace(/\s/g, ''))}"><
 if (D.linkedin) ctRows.push(`<li><a href="${esc(D.linkedin)}" target="_blank" rel="noopener"><b>LinkedIn</b><i>↗</i></a></li>`);
 if (D.instagram) ctRows.push(`<li><a href="${esc(D.instagram)}" target="_blank" rel="noopener"><b>Instagram</b><i>↗</i></a></li>`);
 /* fine della home e di About me: invito a scrivermi, porta alla pagina contatti */
-const talkHtml = () => `<a class="talk" href="#contact"><p class="lbl">${T('Contact')}</p><b class="serif">${T('Write to me')}${D.email ? `<small>${esc(D.email)}</small>` : ''}</b><i aria-hidden="true">→</i></a>`;
+const talkHtml = () => `<a class="talk" href="#contact"><p class="lbl">${T('Contact')}</p><b class="serif">${T('Scrivimi')}${D.email ? `<small>${esc(D.email)}</small>` : ''}</b><i aria-hidden="true">→</i></a>`;
 $('htalk').innerHTML = talkHtml();
 $('v-cv').insertAdjacentHTML('beforeend', `<div class="talkw">${talkHtml()}</div>`);
 
