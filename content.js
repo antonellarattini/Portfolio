@@ -749,6 +749,14 @@ window.PORTFOLIO = {
 
   // LOGO GALLERY: griglia in fondo alla galleria, loghi bianchi su nero.
   // project: id di un progetto = il logo si apre come pagina di progetto
+  // BLOG: un libro da sfogliare (fra Gallery e About me).
+  // Si riempie da sola con le parole chiave (la tua definizione + gli estratti in themePages) e con le frasi dei progetti.
+  // Per pubblicare un tuo articolo o pensiero aggiungilo in posts: { title: "Titolo", date: "Dicembre 2026", text: ["primo paragrafo", "secondo paragrafo"] }
+  margins: {
+    lead: "Notes written at the edge of the projects: thoughts, definitions and the passages I keep going back to.",
+    intro: "Thoughts, definitions and the books I keep going back to. Turn the page.",
+    posts: []
+  },
   logoGallery: { // url: link all'organizzazione (Instagram, sito); se manca, "project" apre la pagina del progetto
     label: "Freelance",
     title: "Brand Identity",
