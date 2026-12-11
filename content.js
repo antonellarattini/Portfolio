@@ -151,12 +151,15 @@ window.PORTFOLIO = {
   projects: [
     {
       id: "the-daily-crash",
-      brief: ["Volvo Studio Milano, Volvo Cars’ Milan space for bistrot and live events, asked for “The Daily Crash”: an upcycled collection and live performance for MFW 2026, reinterpreting the brand’s statement, Crash Tests.", "Airbags, seat belts and floor mats are made to protect, yet at the end of production they become scrap.", "Fifteen students, with VerySeri Studio, turned them into five looks, each with its own performance. I designed the performance and two of the looks.", "Volvo brings circularity to the runway, the audience lives a five-station performance. Featured in Vogue, Elle Decor and Esquire."],
+      brief: ["“The Daily Crash”: an upcycled collection and live performance for MFW 2026, reinterpreting the brand’s statement, Crash Tests.", "Airbags, seat belts and floor mats are made to protect, yet at the end of production they become scrap.", "Fifteen students, with VerySeri Studio, turned them into five looks, each with its own performance. I designed the performance and two of the looks.", "Volvo brings circularity to the runway, the audience lives a five-station performance. Featured in Vogue, Elle Decor and Esquire."],
       poem: "We “crash” through ruptures in our plans, pressures and moments of instability that we go through every day, always reinventing the way we put ourselves back together.",
-      mine: "I contributed designing the performance and two out of five looks, Look #1 · Crash and Look #2 · Etereo, supporting production up to the show.",
+      client: "Volvo Studio Milano, Volvo Cars’ Milan space for bistrot and live events",
+      mine: "I contributed designing the performance and two out of five looks, supporting production up to the show.",
       title: "The Daily Crash",
       kind: "Contest", // categoria: compare nella schedina, nei dettagli e nel CV
-      type: "Upcycled capsule collection for MFW 2026",
+      type: "Upcycled capsule collection for Milan Fashion Week 2026",
+      pdfFacts: true, // dettagli come nel portfolio PDF: niente categoria e ruolo in tabella
+      featuredOn: "Vogue Italia, Elle Decor Italia",
       partner: "Volvo Studio Milano × Collettivo AAA × VerySeri",
       context: "Politecnico di Milano × Collettivo AAA · Milan Fashion Week 2026",
       teachers: "",
@@ -235,32 +238,40 @@ window.PORTFOLIO = {
           label: "Concept", title: "What is a “Daily Crash”?",
           text: "Each of us collected words, fragments, sounds and crashed them together to narrate what a Daily Crash means for us, considering the brand’s perspective and values.",
           quote: "Per Volvo questo crash non è un incidente, ma il metodo intenzionale con cui creare un luogo sicuro. Nella performance i capi vengono plasmati, compressi, modificati, in modo presumibilmente errato. Evidenziando il gesto creativo e dirompente invitano a sperimentare e osare, cercando e perseguendo l’apparente errore come generatore di nuovi sentieri.",
-          items: [{ src: "img/pages/n-06.jpg" }]
+          strip: true,
+          items: [{ src: "img/proj/dc-concept-board.jpg", ar: 0.782 }, { src: "img/proj/dc-concept-music.jpg", ar: 0.634 }]
         },
         {
           label: "Method", title: "Hands-on the materials from day one",
           text: "Fifteen of us worked as one studio, guided by VerySeri and Collettivo AAA, with a real brief and a real client. We got hands-on with the car scraps from day one. It was a new, experimental approach that worked very effectively at helping us understand constraints and potentials of the materials.",
-          items: [{ src: "img/pages/n-07.jpg" }]
+          masonry: true,
+          items: [{ src: "img/proj/dc-method-1.jpg" }, { src: "img/proj/dc-method-3.jpg" }, { src: "img/proj/dc-method-2.jpg" }, { src: "img/proj/dc-method-4.jpg" }, { src: "img/proj/dc-method-5.jpg" }, { src: "img/proj/dc-method-6.jpg" }]
         },
         {
           label: "Stakeholders", title: "Our actors",
           text: "Volvo Studio Milano gave the materials and the venue, Collettivo AAA the brief and the coordination, VerySeri Studio the technical production; fifteen students from Politecnico di Milano designed the story, the five stations and the looks.",
-          items: [{ src: "img/pages/n-08.jpg" }]
+          items: [{ src: "img/proj/dc-actors.jpg" }]
         },
         {
           label: "Look #1", title: "Crash",
           text: "We imagined a crash through five moments, turned into five looks each with their own performance. I worked on two looks: first, the Crash look, showcasing the moment of the impact.",
           items: [
-            { src: "img/pages/n-09.jpg", wide: true },
-            { src: "img/process/dc-crash-explore.jpg", wide: true },
-            { src: "img/process/dc-crash-sketch.jpg", wide: true }
+            { src: "img/proj/dc-look1-sketches.jpg", wide: true },
+            { src: "img/proj/dc-look1-photo.jpg" },
+            { src: "img/proj/dc-look1-movie.jpg" },
+            { src: "img/proj/dc-look1-perf.jpg", wide: true },
+            { src: "img/process/dc-crash-explore.jpg", wide: true }
           ]
         },
         {
           label: "Look #2", title: "Etereo",
           text: "The moment where the realisation hits. A place where you can travel with your head in the clouds, as a suspended horizon, shielded from noise and fear.",
           items: [
-            { src: "img/pages/n-10.jpg", wide: true },
+            { src: "img/proj/dc-look2-aqua.jpg", wide: true },
+            { src: "img/proj/dc-look2-collage1.jpg" },
+            { src: "img/proj/dc-look2-collage2.jpg" },
+            { src: "img/proj/dc-look2-perf.jpg" },
+            { src: "img/proj/dc-look2-walk.jpg" },
             { src: "img/process/dc-eth-1.jpg" },
             { src: "img/process/dc-eth-2.jpg" },
             { src: "img/process/dc-eth-3.jpg", wide: true }
@@ -278,9 +289,10 @@ window.PORTFOLIO = {
     },
     {
       id: "a-city-that-listens",
-      brief: ["Ventana by Megapixel, screens and digital surfaces for public spaces, asked us to rethink its surfaces: turning a digital surface from a tool for passive consultation into a space for activity.", "In waiting places people don’t talk to each other, and screens are only there to look up information.", "A conversation pit of screens: up to five people each add a word and AI weaves them into a story. The ascolto app carries it on.", "People waiting create something with strangers, Ventana gains a community. Finalist team, featured on Sky Arte."],
+      brief: ["“Rethinking surfaces”: turning a digital surface from a tool for passive consultation into a space for activity.", "In waiting places people don’t talk to each other, and screens are only there to look up information.", "A conversation pit of screens: up to five people each add a word and AI weaves them into a story. The ascolto app carries it on.", "People waiting create something with strangers, Ventana gains a community. Finalist team, featured on Sky Arte."],
       poem: "In waiting places people don’t talk to each other, and screens are only there to look up information. We imagined a city that reflects every voice, every story and every neighborhood.",
-      mine: "In a team of five I worked on research, concept, sketches, storytelling and presentation.",
+      client: "Ventana by Megapixel, screens and digital surfaces for public spaces",
+      mine: "Research, concept, sketches, storytelling and presentation, in a team of five.",
       title: "A City That Listens",
       kind: "Contest", // categoria: compare nella schedina e nei dettagli
       type: "Immersive installation",
@@ -308,18 +320,19 @@ window.PORTFOLIO = {
       words: ["molteplicità", "intimità", "rituale", "tempo", "ancestrale", "dialogo", "spazio", "evoluzione"],
       journey: { question: "How does a city listen?", from: "Stone", to: "Living surfaces" },
       top: { credit: "Courtesy of Sky Arte, from the series “Viaggi Di.Segno”", items: ["img/sky/actl-sky-02.jpg", "img/sky/actl-sky-01.jpg", "img/sky/actl-sky-04.jpg", "img/sky/actl-sky-07.jpg"] }, // in cima: quattro foto dell'installazione
-      noDuo: true, // niente copertina + tavola in alto: solo pitture rupestri, testi, frame, storyboard, prototipo e Sky Arte
+      noDuo: true, firstPage: true, // "Rethinking rituals" come prima informazione, prima delle foto Sky Arte
+      // niente copertina + tavola in alto: solo pitture rupestri, testi, frame, storyboard, prototipo e Sky Arte
       sections: [
-        { before: "n-14", label: "Concept", title: "Rethinking rituals: storytelling as it happened 64,000 years ago",
+        { before: "g:actl-sketch+actl-vortex", label: "Concept", title: "Rethinking rituals: storytelling as it happened 64,000 years ago",
           text: "We started from conversations as they happened all the way back to the beginning of humanity. Ventana’s screens can be imagined as its newest medium: from stone, to pixels, to living surfaces. The installation imagines a strongly symbolic structure: the screens sit around the visitors, below ground level, like a modern hearth and conversation pit, showcasing the topic of their interest." },
-        { before: "n-15", label: "UX", title: "From a GenAI prompt to a conversation prompt",
+        { before: "g:actl-map", label: "UX", title: "From a GenAI prompt to a conversation prompt",
           text: "AI becomes a tool for lasting and genuine human connections. Scan the QR code, write a prompt, then wait for the magic to happen. Up to five people who scan together join the same narrative group: each one adds a word, and the AI weaves them into a story, with video and narration, projected on the screens." },
         { before: "proto:ascolto@archive", label: "UI", title: "Fostering a community around shared experiences",
           text: "After the experience, the app becomes a community hub, even away from the stand: an archive of every story created in the city, live statistics on the most used words, a vote for the story of the week and a showcase of Ventana’s products. Navigable prototype made with Figma × Claude." },
-        { before: "n-17", label: "KPI funnel", title: "Measuring impact",
+        { before: "g:actl-funnel", label: "KPI funnel", title: "Measuring impact",
           text: "What would make our project sustainable? We showed our numbers to founder Jeremy Hochman while pitching our idea: from the people who pass by to those who stop, scan, create, watch together and come back in the app. €2.14 AI cost per story, 40 stories per day per installation, 2 leads per day from the showcase." }
       ],
-      pages: ["n-14", "n-15", "row:sk:actl-storyboard|proto:ascolto@scan", "proto:ascolto@archive", "n-17", "docs"],
+      pages: ["g:actl-sketch+actl-vortex", "g:actl-pit", "g:actl-map", "row:sk:actl-storyboard|proto:ascolto@scan", "proto:ascolto@archive", "g:actl-funnel", "docs"], // "g:" = foto e grafiche in img/proj,
       docs: { // fotogrammi della puntata Sky Arte
         label: "Final event", title: "Sky Arte “Viaggi Di.Segno”", cols: 2,
         text: "As a finalist team we pitched our project to Ventana founder Jeremy Hochman in November 2025. The final event was showcased on episode 6 of Sky Arte series “Viaggi Di.Segno”.",
@@ -337,9 +350,10 @@ window.PORTFOLIO = {
     },
     {
       id: "luno",
-      brief: ["Alice Ceramica, Italian maker of ceramic sanitaryware and partner of the thesis studio: designing a ceramic collection.", "Hospitality stops at the restroom: 130 survey answers point to missing surfaces and no continuity with the dining room.", "A human-looking collection with space to set things down. My Luno mirror has a dimmable light and USB-C charging.", "For guests a moment of self-care, for Alice Ceramica, ceramics enter hospitality. The mirror reached a prototype."],
+      brief: ["Designing a ceramic collection.", "Hospitality stops at the restroom: 130 survey answers point to missing surfaces and no continuity with the dining room.", "A human-looking collection with space to set things down. My Luno mirror has a dimmable light and USB-C charging.", "For guests a moment of self-care, for Alice Ceramica, ceramics enter hospitality. The mirror reached a prototype."],
       poem: "“Ceramica che accoglie”: feeling cosy and welcomed in public restrooms.",
-      mine: "Collection, in pairs: research, concept, sketches, prototyping. Luno mirror, solo: concept, 3D modelling, technical drawings and prototyping.",
+      client: "Alice Ceramica, Italian maker of ceramic sanitaryware",
+      mine: "Collection, in pairs: research, concept, sketches, prototyping. Luno mirror, solo: concept, 3D modelling, technical drawings, prototyping.",
       title: "Luno",
       kind: "Thesis project", // categoria: compare nella schedina e nei dettagli
       type: "Ceramic collection, Sanitary and Mirror",
@@ -361,24 +375,24 @@ window.PORTFOLIO = {
       words: ["molteplicità", "intimità", "sacralità", "vitalità", "rituale", "corpo", "luce", "interiore", "simbolo", "incastro"],
       journey: { question: "How did it take shape?", from: "Ritual of care", to: "Prototype" },
       sections: [
-        { before: "n-22", label: "Field research", title: "What guests want",
+        { before: "g:luno-research", label: "Field research", title: "What guests want",
           text: "Interviews, a survey of 130 people aged 25–50 from North and central Italy, and field observation at Château Dufan, Milan. 80% struggle when there are no hooks or surfaces to set things down, 67% look for formal continuity between the venue and its restroom: versatile spaces with a social appeal and a family feeling.",
           quote: "The dining room sets expectations for the restroom too, and the restroom usually makes me uneasy. I’d like to feel pampered, like at home.", source: "Chiara, 34" },
-        { before: "n-23", label: "Vision", title: "“Ceramica che accoglie”",
+        { before: "g:luno-vision", label: "Vision", title: "“Ceramica che accoglie”",
           text: "Turning informal luxury into a soft, human and bold line with a contemporary cut. The confident look of Premium Casual meets the warmth of home, with pieces that welcome personal belongings and invite you to take care of yourself." },
-        { before: "n-24", label: "Sketches", title: "Looking for a gaze",
+        { before: "g:luno-sketches", label: "Sketches", title: "Looking for a gaze",
           text: "Freehand sketches reveal the character of the collection: forms that seem to look, lean and welcome." },
-        { before: "n-25", label: "Collection", title: "One family of pieces",
+        { before: "g:luno-collection", label: "Collection", title: "One family of pieces",
           text: "WC, bidet, stool, two washbasins, a freestanding basin, two mirrors and a cachepot, from the dining room to the restroom." },
-        { before: "n-27", label: "Luno mirror", title: "Double inclination",
+        { before: "g:luno-inuse", label: "Luno mirror", title: "Double inclination",
           text: "Adding movement and dynamics to ceramic." },
-        { before: "n-28", label: "Functions", title: "Magnetic, dimmable, cable-free",
+        { before: "g:luno-func-1+luno-func-2", label: "Functions", title: "Magnetic, dimmable, cable-free",
           text: "A glass with a mirrored area and a diffuser that lifts off easily, to reach the electronics. A dimmable touch sensor hidden in the rim, with a ring that lights up, echoes the shapes of the collection. A USB-C port recharges the battery, so the mirror works without a cable, and two rubber feet keep it steady on the countertop." },
-        { before: "n-30", label: "Engineering", title: "Everything inside the ceramic body",
+        { before: "g:luno-engineering", label: "Engineering", title: "Everything inside the ceramic body",
           text: "A custom LED ring behind the diffuser, a touch sensor hidden in the flange, and a rechargeable battery with USB-C." },
-        { before: "n-31", label: "Engineering", title: "High-fidelity prototype",
+        { before: "g:luno-prototype", label: "Engineering", title: "High-fidelity prototype",
           text: "I modeled, 3D printed and assembled a working prototype, opened up to show what sits inside: the LED ring, the touch sensor wiring and the battery holder." },
-        { before: "n-32", label: "Cost structure", title: "352 mirrors to break even",
+        { before: "g:luno-cost+luno-breakeven", label: "Cost structure", title: "352 mirrors to break even",
           text: "On a 500–1,000 piece hypothesis, each mirror has a variable cost of €43.26 against €27,000 of fixed costs. Sold to the trade at €120, it leaves a margin of €76.74: €27,000 ÷ (€120 − €43.26) = 352 mirrors to break even." }
       ],
       docs: [ // gallerie in fondo alla pagina (slide di sviluppo, tavole tecniche): immagini con lightbox + PDF scaricabili; cols = colonne
@@ -407,13 +421,14 @@ window.PORTFOLIO = {
         ]
       }
       ],
-      pages: ["n-21", "n-22", "n-23", "n-24", "n-25", "n-26", "n-27", "n-28", "n-29", "n-30", "n-31", "n-32", "n-33"]
+      pages: ["img/proj/luno-scenario.jpg", "g:luno-research", "g:luno-chateau-1+luno-chateau-2", "g:luno-vision", "g:luno-sketches", "g:luno-collection", "g:luno-context-1+luno-context-2", "g:luno-inuse", "g:luno-func-1+luno-func-2", "g:luno-engineering", "g:luno-prototype", "g:luno-cost+luno-breakeven"]
     },
     {
       id: "cisitalia-era",
-      brief: ["Cisitalia, the historical automotive brand from Turin, for UHNW collectors: designing a one-off restomod of the Cisitalia 202 Coupé that celebrates its iconic legacy.", "Almost half of UHNW individuals prefer experiences to luxury goods: a car alone is no longer enough.", "A restomod true to the 202’s lines, sold together with comfortable journey packages across Italy.", "Cisitalia makes its heritage contemporary, the client buys a journey as well as a car."],
+      brief: ["A one-off restomod of the Cisitalia 202 Coupé that celebrates its iconic legacy, for UHNW collectors.", "Almost half of UHNW individuals prefer experiences to luxury goods: a car alone is no longer enough.", "A restomod true to the 202’s lines, sold together with comfortable journey packages across Italy.", "Cisitalia makes its heritage contemporary, the client buys a journey as well as a car."],
       poem: "Shown at MoMA in 1951, the 202 was called “a sculpture in motion”. Era, the Greek goddess of regality, gives it its name: one eye on the brand’s glorious history, one on a new era, evoking the spirit of the Grand Tour and of the Italian Dolce Vita.",
-      mine: "I worked on research, concept and storytelling, drew the sketches in Procreate, painted the model and took care of sound design and video editing.",
+      client: "Cisitalia, Turin historical automotive brand",
+      mine: "Research, concept, storytelling, Procreate sketches, model painting, sound design and video editing.",
       sketchFirst: true, // lo schizzo delle auto si disegna per primo, in cima alla pagina
       title: "Cisitalia Era",
       kind: "Curricular project", // categoria: compare nella schedina e nei dettagli
@@ -437,22 +452,22 @@ window.PORTFOLIO = {
       words: ["molteplicità", "sacralità", "rituale", "tempo", "simbolo", "evoluzione"],
       journey: { question: "How did it come to life?", from: "Heritage", to: "Restomod" },
       sections: [
-        { before: "n-37", label: "Project scenario", title: "Gran Turismo all’Italiana",
+        { before: "g:cis-scenario", label: "Project scenario", title: "Gran Turismo all’Italiana",
           text: "Fast yet comfortable, the coupé is the road version of the 202 S MM, winner at the Mille Miglia, and started the “European Look”: long bonnet, short tail and refined elegance. The scenario bundles the purchase of the car with an experience designed around Italian landscapes, between jewel car and yacht car, a “salotto su ruote”.",
           quote: "The luxury industry has sought to adjust to these changing tastes by turning the purchase of […] a Lamborghini into a premium shopping journey.", source: "Knight Frank Wealth Report 2023" },
-        { before: "n-38", label: "Research", title: "Trends in luxury travel",
+        { before: "g:cis-benchmark", label: "Research", title: "Trends in luxury travel",
           text: "Benchmarks of gran turismo cars and luxury mobility, with comfort as the measure. About half of UHNW individuals prefer experiences to luxury objects, 87% of consumers see Made in Italy as essential, and Italy is the most sought-after destination in luxury travel." },
-        { before: "n-39", label: "Strategic benchmark", title: "Benchmarking",
+        { before: "g:cis-benchmark", label: "Strategic benchmark", title: "Benchmarking",
           text: "Restomod builders sell a car, and luxury travel companies sell an experience. Imagining a relaunch of the brand, Era combines the two, offering a restored classic car together with comfortable journey packages to enjoy it." },
-        { before: "n-40", label: "Sketches", title: "Exterior",
+        { before: "g:cis-exterior-sketch", label: "Sketches", title: "Exterior",
           text: "Starting from the original silhouette, we generated new, dynamic lines. I drew high-fidelity sketches on Procreate." },
-        { before: "n-43", label: "Model", title: "Painting and photography",
+        { before: "g:cis-model", label: "Model", title: "Painting and photography",
           text: "3D-printed model, details painted by hand." }
       ],
       mood: { label: "Interior & moodboard", title: "Dolce Vita in motion",
         quote: "This beautiful car was an immediate success. A ruby red model kept Italy’s breath bated as the co-star of the romantic Love Story which accompanied Roberto Rossellini and Ingrid Bergman from one end of the peninsula to the other.", source: "Italian Cars (UK), December 1990",
         items: [{ src: "img/cis/cis-interior.jpg", wide: true, alt: "Interior sketch" }, ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ src: `img/cis/cis-mood-${n}.jpg`, alt: "Moodboard" }))] },
-      pages: ["n-44", "n-37", "n-38", "n-39", "n-40", "n-41", "n-43"]
+      pages: ["img/proj/cis-exterior.jpg", "g:cis-scenario", "g:cis-benchmark", "g:cis-exterior-sketch", "g:cis-model"]
     },
     {
       id: "ferrari",
@@ -636,8 +651,7 @@ window.PORTFOLIO = {
       journey: null,
       noDuo: true,
       sections: [],
-      pages: [],
-      docs: { label: "Brand in use", title: "The new identity online", cols: 2, items: [{ src: "img/covers/raffaello-arreda.jpg", wide: true }] }
+      pages: [] // lo screen del sito con il nuovo logo è la prima immagine, in apertura
     },
     {
       id: "doopa",
